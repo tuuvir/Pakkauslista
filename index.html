@@ -99,7 +99,7 @@ var DEFAULT_REM=['Liesi pois päältä','Roskat ulos','Kasvit kasteltu'];
 var TABS=[['list','📝','Lista'],['pack','✅','Pakkaus'],['bags','🧳','Laukut'],['rem','🏠','Lähtö'],['trips','⚙️','Matkat']];
 
 function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&','<':'<','>':'>','"':'"',"'":'''}[c];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function $(s){return document.querySelector(s);}
 
 function normTrip(t){
