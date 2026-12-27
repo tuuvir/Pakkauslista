@@ -526,6 +526,21 @@ return i.mode==="wear";
 return h;
 }
 
+/* UUSI: YHTEINEN TÄYTTÖNÄKYMÄ */
+
+function location(t,i){
+if(i.mode==="wear")return "Päällä lähtiessä";
+var b=bag(t,i.bag);
+if(!b)return "Ei vielä laukussa";
+var q=b.pouches.find(function(x){return x.id===i.pouch;});
+return b.name+(q?" / "+q.name:" / Irralliset tavarat");
+}
+
+function isInTarget(i,m){
+return i.bag===m.bagId &&
+(i.pouch||null)===(m.pouchId||null);
+}
+
 function viewBags(t){
 var h='<div class="chips">';
 t.bags.forEach(function(b){
@@ -549,7 +564,15 @@ h+='<section class="card">'+heading(b.name)+
 '<div class="pad">'+
 '<button class="btn alt" data-a="renameBag">Nimeä</button> '+
 '<button class="btn danger" data-a="deleteBag">Poista laukku</button>'+
-'<h3 style="margin-top:15px">Pakkauspussit</h3>'+
+'<h3 style="margin-top:15px">Irralliset tavarat</h3>';
+
+var loose=t.items.filter(function(i){
+return i.bag===b.id&&!i.pouch&&i.mode==="pack";
+});
+
+h+='<p class="note">'+loose.length+' tavaraa suoraan laukussa.</p>'+
+'<button class="btn alt full" data-a="fillLoose">+ Täytä laukkua</button>'+
+'<h3 style="margin-top:18px">Pakkauspussit</h3>'+
 '<div class="flex">'+
 '<input id="pouchName" class="grow" placeholder="Uusi pakkauspussi">'+
 '<button class="btn" data-a="addPouch">Lisää</button></div></div>';
@@ -770,30 +793,47 @@ catOpts(ui.stock,x.category)+'</select>'+
 '<button class="btn danger" data-a="deleteStock">Poista</button>'+
 '<button class="btn" data-a="saveStock">Tallenna</button></div>';
 }
-else if(m.type==="pouch"){
-var b=bag(t,m.bagId);
-var q=b.pouches.find(function(x){return x.id===m.id;});
-h='<h2>'+esc(q.name)+'</h2>'+
-'<p class="note">Napauta tavaraa lisätäksesi sen pussiin tai poistaaksesi sen.</p>';
+
+/* UUSI: LAUKUN TAI PUSSIN TÄYTTÖ */
+
+else if(m.type==="fill"){
+var targetBag=bag(t,m.bagId);
+var targetPouch=m.pouchId?
+targetBag.pouches.find(function(q){return q.id===m.pouchId;}):null;
+
+h='<h2>'+esc(targetPouch?
+"🧺 "+targetPouch.name:"🧳 "+targetBag.name+" / Irralliset tavarat")+
+'</h2>'+
+'<p class="note">Napauta tavaraa lisätäksesi tai poistaaksesi sen. '+
+'Toisesta laukusta siirtäminen kysyy vahvistuksen.</p>';
+
 people(t).forEach(function(p){
 var a=t.items.filter(function(i){
 return i.owner===p.id&&i.mode==="pack";
 });
 if(!a.length)return;
+
 h+=heading(p.name);
+
 a.forEach(function(i){
-var selected=i.bag===b.id&&i.pouch===q.id;
+var selected=isInTarget(i,m);
+
 h+='<div class="row '+(selected?"selected":"")+
-'" data-a="togglePouchItem" data-id="'+i.id+'">'+
+'" data-a="toggleTargetItem" data-id="'+i.id+'">'+
 '<span class="check">'+(selected?"✓":"")+'</span>'+
-'<div class="grow">'+esc(i.name)+"</div></div>";
+'<div class="grow">'+esc(i.name)+
+(i.qty>1?" · "+i.qty+" kpl":"")+
+'<div class="small">'+esc(location(t,i))+
+'</div></div></div>';
 });
 });
 }
 h+='<button class="btn alt full" data-a="close">Sulje</button>';
+
 E("modal").innerHTML=
 '<div class="overlay" data-a="closeBg"><div class="sheet">'+
 h+"</div></div>";
+
 if(m.type==="item")fillPouches(t,item(t,m.id).pouch);
 }
 
@@ -808,9 +848,11 @@ ps.innerHTML=opt("","Ei pakkauspussia",!selected)+
 return opt(q.id,q.name,q.id===selected);
 }).join(""):"");
 }
+
 function close(){
 ui.modal=null;ui.selected={};render();
 }
+
 function restore(s){
 var d;
 try{
@@ -969,20 +1011,71 @@ b=bag(t,ui.bag);
 b.pouches.push({id:id(),name:n});
 update();break;
 
-case "fillPouch":
-ui.modal={type:"pouch",id:v,bagId:ui.bag};
-renderModal();break;
+/* UUSI: TÄYTÄ LAUKKUA */
 
-case "togglePouchItem":
-i=item(t,v);b=bag(t,ui.modal.bagId);
-if(i.bag===b.id&&i.pouch===ui.modal.id)i.pouch=null;
-else{
-moveBag(i,b.id);i.pouch=ui.modal.id;
+case "fillLoose":
+ui.modal={
+type:"fill",
+bagId:ui.bag,
+pouchId:null
+};
+renderModal();
+break;
+
+/* UUSI: TÄYTÄ PUSSIA */
+
+case "fillPouch":
+ui.modal={
+type:"fill",
+bagId:ui.bag,
+pouchId:v
+};
+renderModal();
+break;
+
+/* UUSI: TAVARAN SIJOITTAMINEN */
+
+case "toggleTargetItem":
+i=item(t,v);
+var m=ui.modal;
+var target=bag(t,m.bagId);
+if(!i||!target)return;
+
+if(isInTarget(i,m)){
+/* Poistetaan valitusta paikasta.
+   Tavara jää samaan laukkuun irralliseksi,
+   jos se oli pussissa. */
+if(m.pouchId){
+i.pouch=null;
+}else{
+moveBag(i,null);
 }
+}else{
+if(i.bag&&i.bag!==m.bagId){
+var oldBag=bag(t,i.bag);
+var question=
+"Siirretäänkö "+i.name+" ("+
+owner(t,i.owner).name+") laukusta "+
+(oldBag?oldBag.name:"toinen laukku")+
+" laukkuun "+target.name+"?";
+
+if(!confirm(question))break;
+}
+moveBag(i,m.bagId);
+i.pouch=m.pouchId||null;
+}
+
+/* Pakkausmerkintää ei muuteta. */
 save();
-z.classList.toggle("selected",i.pouch===ui.modal.id);
+
+/* Päivitetään vain valittu rivi. */
+z.classList.toggle("selected",isInTarget(i,m));
 z.querySelector(".check").textContent=
-i.pouch===ui.modal.id?"✓":"";
+isInTarget(i,m)?"✓":"";
+
+var locationText=z.querySelector(".small");
+if(locationText)
+locationText.textContent=location(t,i);
 break;
 
 case "renamePouch":
@@ -1152,4 +1245,3 @@ render();
 </script>
 </body>
 </html>
-
