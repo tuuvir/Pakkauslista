@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#394b80">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pakkaus TESTI">
 <title>Pakkauslista TESTI</title>
 <style>
 :root{
 --bg:#f5f5fa;
---card:#ffffff;
+--card:#fff;
 --ink:#242b43;
 --mut:#70768a;
 --acc:#394b80;
@@ -228,7 +229,6 @@ height:100%
 "use strict";
 
 var KEY="pakkauslista_testi_v1";
-
 var CATS=["Vaatteet","Tavarat"];
 
 var BAGS=[
@@ -316,7 +316,7 @@ return t.people.concat([
 function owner(t,o){
 return people(t).find(function(p){
 return p.id===o;
-});
+})||{name:"Tuntematon"};
 }
 
 function bag(t,b){
@@ -333,7 +333,7 @@ return x.id===i;
 
 function stockKey(t,o){
 var p=owner(t,o);
-return p?p.stockId:"common";
+return p.stockId||"common";
 }
 
 function library(k){
@@ -353,15 +353,15 @@ if(!name)return false;
 var stock=library(k);
 category=category||"Tavarat";
 
-if(stock.items.some(function(x){
-return normalizeItemName(x.name)===normalizeItemName(name);
-})){
-return false;
-}
-
 if(!stock.categories.includes(category)){
 stock.categories.push(category);
 }
+
+var exists=stock.items.some(function(x){
+return normalizeItemName(x.name)===normalizeItemName(name);
+});
+
+if(exists)return false;
 
 stock.items.push({
 id:id(),
@@ -646,13 +646,15 @@ return x;
 }
 
 function addItem(t,o,n,q,mode,c){
-n=String(n||"").trim();
+n=String(n||"").trim().replace(/\s+/g," ");
 if(!n)return;
 
+var k=stockKey(t,o);
+
 addStock(
-stockKey(t,o),
+k,
 n,
-c||stockCategory(stockKey(t,o),n)
+c||stockCategory(k,n)
 );
 
 t.items.push({
@@ -677,7 +679,10 @@ return '<div class="section">'+esc(s)+'</div>';
 }
 
 function packedCount(items){
-var done=items.filter(function(i){return i.packed;}).length;
+var done=items.filter(function(i){
+return i.packed;
+}).length;
+
 return done+"/"+items.length;
 }
 
@@ -733,12 +738,12 @@ h+='<div class="pad flex">'+
 return h;
 }
 
-function group(t,label,items){
+function group(t,label,items,groupId){
 if(!items.length)return "";
 
 var h='<section class="card">'+
 '<div class="section">'+esc(label)+
-' · <span data-packed-count="group">'+
+' · <span data-packed-count="'+esc(groupId)+'">'+
 packedCount(items)+'</span></div>';
 
 items.forEach(function(i){
@@ -762,9 +767,14 @@ var h='<div class="chips">'+
 
 if(ui.packView==="people"){
 people(t).forEach(function(p){
-h+=group(t,p.name,t.items.filter(function(i){
+h+=group(
+t,
+p.name,
+t.items.filter(function(i){
 return i.owner===p.id;
-}));
+}),
+"person:"+p.id
+);
 });
 return h;
 }
@@ -779,7 +789,9 @@ esc(b.name)+' · <span data-packed-count="bag:'+b.id+'">'+
 packedCount(a)+'</span></div>';
 
 b.pouches.forEach(function(q){
-var sub=a.filter(function(i){return i.pouch===q.id;});
+var sub=a.filter(function(i){
+return i.pouch===q.id;
+});
 
 h+='<div class="row" data-a="toggleGroup" data-id="'+q.id+'">'+
 '<div class="grow"><b>🧺 '+esc(q.name)+
@@ -794,7 +806,9 @@ if(ui.showDone||!i.packed)h+=checkRow(t,i);
 }
 });
 
-var loose=a.filter(function(i){return !i.pouch;});
+var loose=a.filter(function(i){
+return !i.pouch;
+});
 
 h+='<div class="section">Irralliset tavarat · '+
 '<span data-packed-count="loose:'+b.id+'">'+
@@ -807,13 +821,23 @@ if(ui.showDone||!i.packed)h+=checkRow(t,i);
 h+="</div>";
 });
 
-h+=group(t,"Ei vielä laukussa",t.items.filter(function(i){
+h+=group(
+t,
+"Ei vielä laukussa",
+t.items.filter(function(i){
 return i.mode==="pack"&&!i.bag;
-}));
+}),
+"unassigned"
+);
 
-h+=group(t,"👕 Päällä lähtiessä",t.items.filter(function(i){
+h+=group(
+t,
+"👕 Päällä lähtiessä",
+t.items.filter(function(i){
 return i.mode==="wear";
-}));
+}),
+"wear"
+);
 
 return h;
 }
@@ -914,12 +938,16 @@ function viewStock(){
 var choices=[{id:"common",name:"Yhteiset tavarat"}];
 
 db.peopleRegistry.forEach(function(p){
-if(!choices.some(function(x){return x.id===p.id;})){
+if(!choices.some(function(x){
+return x.id===p.id;
+})){
 choices.push({id:p.id,name:p.name});
 }
 });
 
-if(!choices.some(function(x){return x.id===ui.stock;})){
+if(!choices.some(function(x){
+return x.id===ui.stock;
+})){
 ui.stock="common";
 }
 
@@ -1043,7 +1071,9 @@ return '<button data-a="tab" data-id="'+x[0]+'" class="'+
 "</span>"+x[2]+"</button>";
 }).join("");
 
-var n=t?t.items.filter(function(i){return i.packed;}).length:0;
+var n=t?t.items.filter(function(i){
+return i.packed;
+}).length:0;
 
 E("head").innerHTML=t?
 '<div data-a="tab" data-id="trips"><b>'+esc(t.name)+' ▾</b></div>'+
@@ -1097,7 +1127,9 @@ h='<h2>Lisää varastosta</h2>'+
 '<p class="note">Voit lisätä saman tavaran matkalle useamman kerran.</p>';
 
 l.categories.forEach(function(c){
-var a=l.items.filter(function(i){return i.category===c;});
+var a=l.items.filter(function(i){
+return i.category===c;
+});
 
 if(!a.length)return;
 
@@ -1136,7 +1168,9 @@ catOpts(ui.stock,x.category)+'</select>'+
 else if(m.type==="fill"){
 var targetBag=bag(t,m.bagId);
 var targetPouch=m.pouchId?
-targetBag.pouches.find(function(q){return q.id===m.pouchId;}):null;
+targetBag.pouches.find(function(q){
+return q.id===m.pouchId;
+}):null;
 
 h='<h2>'+esc(targetPouch?
 "🧺 "+targetPouch.name:
@@ -1262,29 +1296,50 @@ var items=[];
 
 if(group.indexOf("bag:")===0){
 var bagId=group.slice(4);
+
 items=t.items.filter(function(x){
 return x.bag===bagId&&x.mode==="pack";
 });
 }
 else if(group.indexOf("pouch:")===0){
 var pouchId=group.slice(6);
+
 items=t.items.filter(function(x){
 return x.pouch===pouchId;
 });
 }
 else if(group.indexOf("loose:")===0){
 var looseBag=group.slice(6);
+
 items=t.items.filter(function(x){
 return x.bag===looseBag&&!x.pouch&&x.mode==="pack";
 });
 }
+else if(group.indexOf("person:")===0){
+var personId=group.slice(7);
 
-if(group!=="group"){
-node.textContent=packedCount(items);
+items=t.items.filter(function(x){
+return x.owner===personId;
+});
 }
+else if(group==="unassigned"){
+items=t.items.filter(function(x){
+return x.mode==="pack"&&!x.bag;
+});
+}
+else if(group==="wear"){
+items=t.items.filter(function(x){
+return x.mode==="wear";
+});
+}
+
+node.textContent=packedCount(items);
 });
 
-var n=t.items.filter(function(i){return i.packed;}).length;
+var n=t.items.filter(function(i){
+return i.packed;
+}).length;
+
 var headerSmall=E("head").querySelector("small");
 
 if(headerSmall){
@@ -1414,6 +1469,14 @@ validatePouchReferences(t);
 
 k=stockKey(t,i.owner);
 addStock(k,n,cc);
+
+var existing=library(k).items.find(function(x){
+return normalizeItemName(x.name)===normalizeItemName(n);
+});
+
+if(existing){
+existing.category=cc;
+}
 
 ui.modal=null;
 update();
@@ -1736,7 +1799,7 @@ alert("Tämä tavara on jo varastossa.");
 break;
 }
 
-i.name=n;
+i.name=n.trim().replace(/\s+/g," ");
 i.category=E("mCat").value;
 
 ui.modal=null;
