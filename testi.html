@@ -8,126 +8,213 @@
 <title>Pakkauslista TESTI</title>
 <style>
 :root{
---bg:#f5f5fa;--card:#fff;--ink:#242b43;
---mut:#70768a;--acc:#394b80;
---soft:#e9e8f7;--line:#e1e3ee
+--bg:#f5f5fa;
+--card:#ffffff;
+--ink:#242b43;
+--mut:#70768a;
+--acc:#394b80;
+--soft:#e9e8f7;
+--line:#e1e3ee;
+--red:#c34c60
 }
 @media(prefers-color-scheme:dark){
 :root{
---bg:#141620;--card:#202331;--ink:#eef0fa;
---mut:#a4abc0;--acc:#8799df;
---soft:#303651;--line:#3a4055
+--bg:#141620;
+--card:#202331;
+--ink:#eef0fa;
+--mut:#a4abc0;
+--acc:#8799df;
+--soft:#303651;
+--line:#3a4055;
+--red:#f28b98
 }}
 *{box-sizing:border-box}
 body{
-margin:0;background:var(--bg);color:var(--ink);
+margin:0;
+background:var(--bg);
+color:var(--ink);
 font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 padding-bottom:calc(82px + env(safe-area-inset-bottom))
 }
 header{
-position:sticky;top:0;z-index:5;
-background:var(--acc);color:white;
+position:sticky;
+top:0;
+z-index:5;
+background:var(--acc);
+color:white;
 padding:calc(12px + env(safe-area-inset-top)) 15px 12px
 }
 header b{font-size:19px}
 header small{display:block;margin-top:5px}
 main{max-width:760px;margin:auto;padding:12px}
 .card{
-background:var(--card);border:1px solid var(--line);
-border-radius:14px;margin-bottom:12px;overflow:hidden
+background:var(--card);
+border:1px solid var(--line);
+border-radius:14px;
+margin-bottom:12px;
+overflow:hidden
 }
 .pad{padding:12px}
 .section{
-background:var(--soft);color:var(--acc);
-font-weight:700;padding:12px
+background:var(--soft);
+color:var(--acc);
+font-weight:700;
+padding:12px
 }
 .row{
-display:flex;align-items:center;gap:9px;
-padding:12px;border-top:1px solid var(--line);
+display:flex;
+align-items:center;
+gap:9px;
+padding:12px;
+border-top:1px solid var(--line);
 min-height:48px
 }
 .grow{flex:1;min-width:0;overflow-wrap:anywhere}
-.small,.note{font-size:13px;color:var(--mut);line-height:1.5}
+.small,.note{
+font-size:13px;
+color:var(--mut);
+line-height:1.5
+}
 .done .grow{text-decoration:line-through;color:var(--mut)}
 .selected{background:var(--soft)}
 .check{
-width:25px;height:25px;border:2px solid var(--mut);
-border-radius:50%;display:grid;place-items:center;flex:none
+width:25px;
+height:25px;
+border:2px solid var(--mut);
+border-radius:50%;
+display:grid;
+place-items:center;
+flex:none
 }
 .done .check,.selected .check{
-background:var(--acc);border-color:var(--acc);color:white
+background:var(--acc);
+border-color:var(--acc);
+color:white
 }
 .flex{display:flex;align-items:center;gap:7px}
 .flex>*{min-width:0}
 input,select,textarea{
-font:inherit;font-size:16px;width:100%;min-height:44px;
-padding:9px;background:var(--bg);color:var(--ink);
-border:1px solid var(--line);border-radius:9px
+font:inherit;
+font-size:16px;
+width:100%;
+min-height:44px;
+padding:9px;
+background:var(--bg);
+color:var(--ink);
+border:1px solid var(--line);
+border-radius:9px
 }
 label{
-display:block;font-size:13px;color:var(--mut);
+display:block;
+font-size:13px;
+color:var(--mut);
 margin:10px 0 5px
 }
 button{font:inherit;cursor:pointer;touch-action:manipulation}
 .btn{
-background:var(--acc);color:white;border:0;
-border-radius:9px;min-height:44px;padding:9px 12px
+background:var(--acc);
+color:white;
+border:0;
+border-radius:9px;
+min-height:44px;
+padding:9px 12px
 }
 .alt{background:var(--soft);color:var(--acc)}
 .danger{
-background:transparent;color:#ca5363;
-border:1px solid #ca5363
+background:transparent;
+color:var(--red);
+border:1px solid var(--red)
 }
 .full{width:100%;margin-top:8px}
 .icon{
-border:0;background:transparent;color:var(--mut);
-font-size:19px;min-width:38px;min-height:42px
+border:0;
+background:transparent;
+color:var(--mut);
+font-size:19px;
+min-width:38px;
+min-height:42px
 }
 .chips{
-display:flex;gap:7px;overflow-x:auto;
+display:flex;
+gap:7px;
+overflow-x:auto;
 padding:6px 0 10px
 }
 .chip{
-white-space:nowrap;border:1px solid var(--line);
-border-radius:22px;background:var(--card);color:var(--ink);
-padding:8px 12px;min-height:42px
+white-space:nowrap;
+border:1px solid var(--line);
+border-radius:22px;
+background:var(--card);
+color:var(--ink);
+padding:8px 12px;
+min-height:42px
 }
 .chip.on{background:var(--acc);color:white}
 .badge{
-font-size:12px;border-radius:10px;padding:3px 7px;
-background:var(--soft);color:var(--acc)
+font-size:12px;
+border-radius:10px;
+padding:3px 7px;
+background:var(--soft);
+color:var(--acc)
 }
 nav{
-position:fixed;bottom:0;left:0;right:0;z-index:10;
-display:flex;background:var(--card);
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:10;
+display:flex;
+background:var(--card);
 border-top:1px solid var(--line);
 padding-bottom:env(safe-area-inset-bottom)
 }
 nav button{
-flex:1;min-width:0;border:0;background:transparent;
-color:var(--mut);font-size:11px;min-height:56px;padding:7px 0
+flex:1;
+min-width:0;
+border:0;
+background:transparent;
+color:var(--mut);
+font-size:11px;
+min-height:56px;
+padding:7px 0
 }
 nav button span{display:block;font-size:20px}
 nav button.on{color:var(--acc);font-weight:bold}
 .overlay{
-position:fixed;inset:0;background:#0008;
-z-index:20;display:flex;align-items:flex-end
+position:fixed;
+inset:0;
+background:#0008;
+z-index:20;
+display:flex;
+align-items:flex-end
 }
 .sheet{
-background:var(--card);width:100%;max-width:650px;margin:auto;
-border-radius:18px 18px 0 0;padding:16px;
+background:var(--card);
+width:100%;
+max-width:650px;
+margin:auto;
+border-radius:18px 18px 0 0;
+padding:16px;
 padding-bottom:calc(16px + env(safe-area-inset-bottom));
-max-height:90vh;overflow:auto
+max-height:90vh;
+overflow:auto
 }
 .two{display:flex;gap:8px;margin-top:12px}
 .two>*{flex:1}
 h2{font-size:19px;margin:3px 0 12px}
 h3{font-size:17px;margin:0 0 8px}
 .progress{
-height:7px;background:#ffffff55;border-radius:8px;
-overflow:hidden;margin:8px 0 4px
+height:7px;
+background:#ffffff55;
+border-radius:8px;
+overflow:hidden;
+margin:8px 0 4px
 }
-.progress i{display:block;background:white;height:100%}
+.progress i{
+display:block;
+background:white;
+height:100%
+}
 </style>
 </head>
 <body>
@@ -141,12 +228,19 @@ overflow:hidden;margin:8px 0 4px
 "use strict";
 
 var KEY="pakkauslista_testi_v1";
+
 var CATS=["Vaatteet","Tavarat"];
+
 var BAGS=[
-"Iso matkalaukku","Keskikokoinen matkalaukku",
-"Pieni matkalaukku","Käsimatkatavara",
-"Reppu","Olkalaukku","Urheilukassi"
+"Iso matkalaukku",
+"Keskikokoinen matkalaukku",
+"Pieni matkalaukku",
+"Käsimatkatavara",
+"Reppu",
+"Olkalaukku",
+"Urheilukassi"
 ];
+
 var TABS=[
 ["list","📝","Lista"],
 ["pack","✅","Pakkaus"],
@@ -157,109 +251,213 @@ var TABS=[
 ];
 
 var ui={
-tab:"trips",packView:"bags",bag:null,stock:"common",
-cat:"Kaikki",modal:null,selected:{},showDone:false,
+tab:"trips",
+packView:"bags",
+bag:null,
+stock:"common",
+cat:"Kaikki",
+modal:null,
+selected:{},
+showDone:false,
 collapsed:{}
 };
-var db,storageOK=true;
+
+var db;
+var storageOK=true;
 
 function id(){
 return Math.random().toString(36).slice(2)+Date.now().toString(36);
 }
-function E(x){return document.getElementById(x);}
+
+function E(x){
+return document.getElementById(x);
+}
+
 function esc(s){
 return String(s==null?"":s).replace(/[&<>"']/g,function(c){
 return "&#"+c.charCodeAt(0)+";";
 });
 }
-function key(s){
-return String(s||"").trim().toLocaleLowerCase("fi");
+
+function normalizeItemName(name){
+return String(name||"")
+.trim()
+.replace(/\s+/g," ")
+.toLocaleLowerCase("fi");
 }
+
+function key(s){
+return normalizeItemName(s);
+}
+
 function qty(v){
 var n=Number(v);
 return Number.isFinite(n)?
 Math.max(1,Math.min(9999,Math.floor(n))):1;
 }
+
 function opt(v,n,sel){
 return '<option value="'+esc(v)+'"'+
 (sel?' selected':'')+'>'+esc(n)+'</option>';
 }
+
 function trip(){
-return db.trips.find(function(t){return t.id===db.currentId;})||null;
+return db.trips.find(function(t){
+return t.id===db.currentId;
+})||null;
 }
+
 function people(t){
 return t.people.concat([
 {id:"common",name:"Yhteiset tavarat",stockId:"common"}
 ]);
 }
+
 function owner(t,o){
-return people(t).find(function(p){return p.id===o;});
+return people(t).find(function(p){
+return p.id===o;
+});
 }
+
 function bag(t,b){
-return t.bags.find(function(x){return x.id===b;});
+return t.bags.find(function(x){
+return x.id===b;
+});
 }
+
 function item(t,i){
-return t.items.find(function(x){return x.id===i;});
+return t.items.find(function(x){
+return x.id===i;
+});
 }
+
 function stockKey(t,o){
 var p=owner(t,o);
 return p?p.stockId:"common";
 }
+
 function library(k){
-if(!db.stocks[k])
-db.stocks[k]={categories:CATS.slice(),items:[]};
+if(!db.stocks[k]){
+db.stocks[k]={
+categories:CATS.slice(),
+items:[]
+};
+}
 return db.stocks[k];
 }
-function addStock(k,n,c){
-n=String(n||"").trim();
-if(!n)return;
-var l=library(k);
-c=c||"Tavarat";
-if(!l.categories.includes(c))l.categories.push(c);
-if(!l.items.some(function(x){
-return key(x.name)===key(n);
-}))
-l.items.push({id:id(),name:n,category:c});
+
+function addStock(k,name,category){
+name=String(name||"").trim().replace(/\s+/g," ");
+if(!name)return false;
+
+var stock=library(k);
+category=category||"Tavarat";
+
+if(stock.items.some(function(x){
+return normalizeItemName(x.name)===normalizeItemName(name);
+})){
+return false;
 }
+
+if(!stock.categories.includes(category)){
+stock.categories.push(category);
+}
+
+stock.items.push({
+id:id(),
+name:name,
+category:category
+});
+
+return true;
+}
+
 function stockCategory(k,n){
 var x=library(k).items.find(function(i){
-return key(i.name)===key(n);
+return normalizeItemName(i.name)===normalizeItemName(n);
 });
 return x?x.category:"Tavarat";
 }
+
 function catOpts(k,c){
 return library(k).categories.map(function(x){
 return opt(x,x,x===c);
 }).join("");
 }
+
 function defaultTrip(n){
 return {
-id:id(),name:n,created:Date.now(),
-people:[],bags:[],items:[],
+id:id(),
+name:n,
+created:Date.now(),
+people:[],
+bags:[],
+items:[],
 reminders:[
-"Liesi pois päältä","Roskat ulos","Kasvit kasteltu"
+"Liesi pois päältä",
+"Roskat ulos",
+"Kasvit kasteltu"
 ].map(function(s){
 return {id:id(),text:s,done:false};
 })
 };
 }
+
+function validatePouchReferences(t){
+t.items.forEach(function(i){
+if(i.mode==="wear"){
+i.bag=null;
+i.pouch=null;
+return;
+}
+
+var currentBag=t.bags.find(function(b){
+return b.id===i.bag;
+});
+
+if(!currentBag){
+i.bag=null;
+i.pouch=null;
+return;
+}
+
+if(i.pouch){
+var exists=(currentBag.pouches||[]).some(function(p){
+return p.id===i.pouch;
+});
+
+if(!exists)i.pouch=null;
+}
+});
+}
+
 function normalize(d){
 d=d&&typeof d==="object"?d:{};
+
 d.trips=Array.isArray(d.trips)?d.trips:[];
 d.stocks=d.stocks&&typeof d.stocks==="object"?d.stocks:{};
 d.peopleRegistry=Array.isArray(d.peopleRegistry)?
 d.peopleRegistry:[];
 
 function lib(k){
-if(!d.stocks[k])
-d.stocks[k]={categories:CATS.slice(),items:[]};
+if(!d.stocks[k]){
+d.stocks[k]={
+categories:CATS.slice(),
+items:[]
+};
+}
+
 var l=d.stocks[k];
+
 l.categories=Array.isArray(l.categories)?
 l.categories:CATS.slice();
+
 l.items=Array.isArray(l.items)?l.items:[];
+
 CATS.forEach(function(c){
 if(!l.categories.includes(c))l.categories.push(c);
 });
+
 return l;
 }
 
@@ -272,63 +470,91 @@ t.items=Array.isArray(t.items)?t.items:[];
 t.reminders=Array.isArray(t.reminders)?t.reminders:[];
 
 var used={};
+
 t.people.forEach(function(p){
 if(!p.stockId){
 var r=d.peopleRegistry.find(function(x){
 return key(x.name)===key(p.name)&&!used[x.id];
 });
+
 if(!r){
 r={id:id(),name:p.name};
 d.peopleRegistry.push(r);
 }
+
 p.stockId=r.id;
 }
+
 if(used[p.stockId]){
 p.stockId=id();
-d.peopleRegistry.push({id:p.stockId,name:p.name});
+d.peopleRegistry.push({
+id:p.stockId,
+name:p.name
+});
 }
+
 used[p.stockId]=true;
+
 if(!d.peopleRegistry.some(function(x){
 return x.id===p.stockId;
-}))
-d.peopleRegistry.push({id:p.stockId,name:p.name});
+})){
+d.peopleRegistry.push({
+id:p.stockId,
+name:p.name
+});
+}
+
 lib(p.stockId);
 });
 
 t.bags.forEach(function(b){
 b.pouches=Array.isArray(b.pouches)?b.pouches:[];
 });
+
 t.items.forEach(function(i){
 i.qty=qty(i.qty);
 i.mode=i.mode==="wear"?"wear":"pack";
 i.packed=!!i.packed;
-i.bag=i.mode==="wear"?null:(i.bag||null);
-var b=t.bags.find(function(x){return x.id===i.bag;});
-i.pouch=b&&b.pouches.some(function(q){
-return q.id===i.pouch;
-})?i.pouch:null;
+i.bag=i.bag||null;
+i.pouch=i.pouch||null;
 });
+
+validatePouchReferences(t);
 });
 
 if(!d.stockMigrationDone){
 d.trips.forEach(function(t){
 t.items.forEach(function(i){
-var p=t.people.find(function(x){return x.id===i.owner;});
-var l=lib(p?p.stockId:"common");
+var p=t.people.find(function(x){
+return x.id===i.owner;
+});
+
+var k=p?p.stockId:"common";
+var l=lib(k);
+
 if(i.name&&!l.items.some(function(x){
-return key(x.name)===key(i.name);
-}))
+return normalizeItemName(x.name)===
+normalizeItemName(i.name);
+})){
 l.items.push({
-id:id(),name:i.name,category:i.category||"Tavarat"
+id:id(),
+name:i.name,
+category:i.category||"Tavarat"
+});
+}
 });
 });
-});
+
 d.stockMigrationDone=true;
 }
+
 Object.keys(d.stocks).forEach(lib);
 
-if(!d.trips.some(function(t){return t.id===d.currentId;}))
+if(!d.trips.some(function(t){
+return t.id===d.currentId;
+})){
 d.currentId=d.trips[0]?d.trips[0].id:null;
+}
 
 return d;
 }
@@ -342,6 +568,7 @@ storageOK=false;
 return normalize({});
 }
 }
+
 db=load();
 
 function save(){
@@ -354,58 +581,106 @@ alert("Tallennus epäonnistui.");
 return false;
 }
 }
+
 if(storageOK)save();
-function update(){save();render();}
+
+function update(){
+db.trips.forEach(validatePouchReferences);
+save();
+render();
+}
 
 function clone(t,n){
 var pm={},bm={},qm={},x=defaultTrip(n);
+
 x.people=t.people.map(function(p){
-var z={id:id(),name:p.name,stockId:p.stockId};
+var z={
+id:id(),
+name:p.name,
+stockId:p.stockId
+};
 pm[p.id]=z.id;
 return z;
 });
+
 x.bags=t.bags.map(function(b){
-var z={id:id(),name:b.name,pouches:[]};
+var z={
+id:id(),
+name:b.name,
+pouches:[]
+};
+
 bm[b.id]=z.id;
+
 b.pouches.forEach(function(q){
 var nq={id:id(),name:q.name};
 qm[q.id]=nq.id;
 z.pouches.push(nq);
 });
+
 return z;
 });
+
 x.items=t.items.map(function(i){
 return {
 id:id(),
 owner:i.owner==="common"?"common":pm[i.owner]||"common",
-name:i.name,qty:i.qty,mode:i.mode,
+name:i.name,
+qty:i.qty,
+mode:i.mode,
 bag:bm[i.bag]||null,
 pouch:qm[i.pouch]||null,
 packed:false
 };
 });
+
 x.reminders=t.reminders.map(function(r){
-return {id:id(),text:r.text,done:false};
+return {
+id:id(),
+text:r.text,
+done:false
+};
 });
+
 return x;
 }
 
 function addItem(t,o,n,q,mode,c){
 n=String(n||"").trim();
 if(!n)return;
-addStock(stockKey(t,o),n,c||stockCategory(stockKey(t,o),n));
+
+addStock(
+stockKey(t,o),
+n,
+c||stockCategory(stockKey(t,o),n)
+);
+
 t.items.push({
-id:id(),owner:o,name:n,qty:qty(q),
-mode:mode||"pack",bag:null,pouch:null,packed:false
+id:id(),
+owner:o,
+name:n,
+qty:qty(q),
+mode:mode||"pack",
+bag:null,
+pouch:null,
+packed:false
 });
 }
+
 function moveBag(i,b){
 if(i.bag!==b)i.pouch=null;
 i.bag=b||null;
 }
+
 function heading(s){
 return '<div class="section">'+esc(s)+'</div>';
 }
+
+function packedCount(items){
+var done=items.filter(function(i){return i.packed;}).length;
+return done+"/"+items.length;
+}
+
 function checkRow(t,i){
 return '<div class="row '+(i.packed?"done":"")+
 '" data-a="togglePack" data-id="'+i.id+'">'+
@@ -415,16 +690,22 @@ return '<div class="row '+(i.packed?"done":"")+
 '<div class="small">'+esc(owner(t,i.owner).name)+
 '</div></div></div>';
 }
+
 function listRow(t,i){
 var b=bag(t,i.bag);
-var q=b&&b.pouches.find(function(x){return x.id===i.pouch;});
+var q=b&&b.pouches.find(function(x){
+return x.id===i.pouch;
+});
+
 var loc=i.mode==="wear"?"Päällä lähtiessä":
 b?b.name+(q?" / "+q.name:""):"Ei laukkua";
+
 return '<div class="row" data-a="editItem" data-id="'+i.id+'">'+
 '<div class="grow">'+esc(i.name)+
 (i.qty>1?" · "+i.qty+" kpl":"")+
 '<div class="small">'+esc(loc)+'</div></div>✎</div>';
 }
+
 function viewList(t){
 var h='<div class="card pad flex">'+
 '<input id="personName" class="grow" placeholder="Uusi perheenjäsen">'+
@@ -448,18 +729,25 @@ h+='<div class="pad flex">'+
 '<button class="btn" data-a="addItem" data-id="'+p.id+'">+</button>'+
 '</div></section>';
 });
+
 return h;
 }
+
 function group(t,label,items){
 if(!items.length)return "";
-var n=items.filter(function(i){return i.packed;}).length;
+
 var h='<section class="card">'+
-heading(label+" · "+n+"/"+items.length);
+'<div class="section">'+esc(label)+
+' · <span data-packed-count="group">'+
+packedCount(items)+'</span></div>';
+
 items.forEach(function(i){
 if(ui.showDone||!i.packed)h+=checkRow(t,i);
 });
+
 return h+"</section>";
 }
+
 function viewPack(t){
 var h='<div class="chips">'+
 '<button class="chip '+(ui.packView==="bags"?"on":"")+
@@ -485,18 +773,18 @@ t.bags.forEach(function(b){
 var a=t.items.filter(function(i){
 return i.mode==="pack"&&i.bag===b.id;
 });
-var done=a.filter(function(i){return i.packed;}).length;
 
 h+='<div class="card"><div class="section">🧳 '+
-esc(b.name)+" · "+done+"/"+a.length+"</div>";
+esc(b.name)+' · <span data-packed-count="bag:'+b.id+'">'+
+packedCount(a)+'</span></div>';
 
 b.pouches.forEach(function(q){
 var sub=a.filter(function(i){return i.pouch===q.id;});
-var n=sub.filter(function(i){return i.packed;}).length;
 
 h+='<div class="row" data-a="toggleGroup" data-id="'+q.id+'">'+
 '<div class="grow"><b>🧺 '+esc(q.name)+
-"</b> · "+n+"/"+sub.length+"</div>"+
+'</b> · <span data-packed-count="pouch:'+q.id+'">'+
+packedCount(sub)+'</span></div>'+
 '<span>'+(ui.collapsed[q.id]?"▸":"▾")+"</span></div>";
 
 if(!ui.collapsed[q.id]){
@@ -507,32 +795,39 @@ if(ui.showDone||!i.packed)h+=checkRow(t,i);
 });
 
 var loose=a.filter(function(i){return !i.pouch;});
-h+=heading("Irralliset tavarat · "+
-loose.filter(function(i){return i.packed;}).length+
-"/"+loose.length);
+
+h+='<div class="section">Irralliset tavarat · '+
+'<span data-packed-count="loose:'+b.id+'">'+
+packedCount(loose)+'</span></div>';
 
 loose.forEach(function(i){
 if(ui.showDone||!i.packed)h+=checkRow(t,i);
 });
+
 h+="</div>";
 });
 
 h+=group(t,"Ei vielä laukussa",t.items.filter(function(i){
 return i.mode==="pack"&&!i.bag;
 }));
+
 h+=group(t,"👕 Päällä lähtiessä",t.items.filter(function(i){
 return i.mode==="wear";
 }));
+
 return h;
 }
 
-/* UUSI: YHTEINEN TÄYTTÖNÄKYMÄ */
-
 function location(t,i){
 if(i.mode==="wear")return "Päällä lähtiessä";
+
 var b=bag(t,i.bag);
 if(!b)return "Ei vielä laukussa";
-var q=b.pouches.find(function(x){return x.id===i.pouch;});
+
+var q=b.pouches.find(function(x){
+return x.id===i.pouch;
+});
+
 return b.name+(q?" / "+q.name:" / Irralliset tavarat");
 }
 
@@ -543,10 +838,12 @@ return i.bag===m.bagId &&
 
 function viewBags(t){
 var h='<div class="chips">';
+
 t.bags.forEach(function(b){
 h+='<button class="chip '+(ui.bag===b.id?"on":"")+
 '" data-a="chooseBag" data-id="'+b.id+'">'+esc(b.name)+"</button>";
 });
+
 h+='</div><div class="card pad"><h3>Lisää laukku</h3>'+
 '<select id="bagType">'+BAGS.map(function(n){
 return opt(n,n,false);
@@ -555,9 +852,12 @@ return opt(n,n,false);
 '<button class="btn full" data-a="addBag">Lisää laukku</button></div>';
 
 var b=bag(t,ui.bag);
+
 if(!b&&t.bags.length){
-b=t.bags[0];ui.bag=b.id;
+b=t.bags[0];
+ui.bag=b.id;
 }
+
 if(!b)return h;
 
 h+='<section class="card">'+heading(b.name)+
@@ -588,30 +888,44 @@ esc(q.name)+" · "+n+" tavaraa</div>"+
 '<button class="icon" data-a="renamePouch" data-id="'+q.id+'">✎</button>'+
 '<button class="icon" data-a="deletePouch" data-id="'+q.id+'">×</button></div>';
 });
+
 h+="</section>";
 
 people(t).forEach(function(p){
 var a=t.items.filter(function(i){
 return i.owner===p.id&&i.mode==="pack";
 });
+
 if(!a.length)return;
+
 h+='<section class="card">'+heading(p.name);
-a.forEach(function(i){h+=listRow(t,i);});
+
+a.forEach(function(i){
+h+=listRow(t,i);
+});
+
 h+="</section>";
 });
+
 return h;
 }
 
 function viewStock(){
 var choices=[{id:"common",name:"Yhteiset tavarat"}];
-db.peopleRegistry.forEach(function(p){
-if(!choices.some(function(x){return x.id===p.id;}))
-choices.push({id:p.id,name:p.name});
-});
-if(!choices.some(function(x){return x.id===ui.stock;}))
-ui.stock="common";
 
-var l=library(ui.stock),h='<div class="chips">';
+db.peopleRegistry.forEach(function(p){
+if(!choices.some(function(x){return x.id===p.id;})){
+choices.push({id:p.id,name:p.name});
+}
+});
+
+if(!choices.some(function(x){return x.id===ui.stock;})){
+ui.stock="common";
+}
+
+var l=library(ui.stock);
+var h='<div class="chips">';
+
 choices.forEach(function(p){
 h+='<button class="chip '+(ui.stock===p.id?"on":"")+
 '" data-a="chooseStock" data-id="'+esc(p.id)+'">'+
@@ -631,10 +945,11 @@ h+='</div><div class="flex">'+
 '<input id="catName" class="grow" placeholder="Uusi kategoria">'+
 '<button class="btn alt" data-a="addCat">Lisää</button></div>';
 
-if(ui.cat!=="Kaikki"&&!CATS.includes(ui.cat))
+if(ui.cat!=="Kaikki"&&!CATS.includes(ui.cat)){
 h+='<div class="two">'+
 '<button class="btn alt" data-a="renameCat">Nimeä</button>'+
 '<button class="btn danger" data-a="deleteCat">Poista</button></div>';
+}
 
 h+='</div><section class="card"><div class="pad">'+
 '<h3>Lisää varastoon</h3>'+
@@ -652,11 +967,13 @@ h+='<div class="row"><div class="grow">'+esc(i.name)+
 '<div class="small">'+esc(i.category)+'</div></div>'+
 '<button class="icon" data-a="editStock" data-id="'+i.id+'">✎</button></div>';
 });
+
 return h+"</section>";
 }
 
 function viewRem(t){
 var h='<section class="card">'+heading("Ennen lähtöä");
+
 t.reminders.forEach(function(r){
 h+='<div class="row '+(r.done?"done":"")+
 '" data-a="toggleRem" data-id="'+r.id+'">'+
@@ -664,6 +981,7 @@ h+='<div class="row '+(r.done?"done":"")+
 '<div class="grow">'+esc(r.text)+'</div>'+
 '<button class="icon" data-a="deleteRem" data-id="'+r.id+'">×</button></div>';
 });
+
 return h+'<div class="pad flex">'+
 '<input id="remName" class="grow" placeholder="Uusi muistutus">'+
 '<button class="btn" data-a="addRem">Lisää</button></div></section>';
@@ -671,11 +989,11 @@ return h+'<div class="pad flex">'+
 
 function viewTrips(){
 var h='<section class="card">'+heading("Matkat");
+
 db.trips.forEach(function(t){
 h+='<div class="row"><div class="grow" data-a="openTrip" data-id="'+t.id+'">'+
 '<b>'+esc(t.name)+'</b><div class="small">Pakattu '+
-t.items.filter(function(i){return i.packed;}).length+
-"/"+t.items.length+'</div></div>'+
+packedCount(t.items)+'</div></div>'+
 '<button class="icon" data-a="copyTrip" data-id="'+t.id+'">⧉</button>'+
 '<button class="icon" data-a="deleteTrip" data-id="'+t.id+'">×</button></div>';
 });
@@ -702,7 +1020,9 @@ return h+'<section class="card pad"><h3>Varmuuskopio</h3>'+
 }
 
 function render(){
-var y=window.scrollY,t=trip();
+var y=window.scrollY;
+var t=trip();
+
 if(!t&&ui.tab!=="trips")ui.tab="trips";
 
 var h=ui.tab==="trips"?viewTrips():
@@ -711,10 +1031,12 @@ ui.tab==="pack"?viewPack(t):
 ui.tab==="bags"?viewBags(t):
 ui.tab==="stock"?viewStock():viewRem(t);
 
-if(!storageOK)
+if(!storageOK){
 h='<div class="card pad">⚠️ Tallennus ei ole käytössä.</div>'+h;
+}
 
 E("app").innerHTML=h;
+
 E("nav").innerHTML=TABS.map(function(x){
 return '<button data-a="tab" data-id="'+x[0]+'" class="'+
 (ui.tab===x[0]?"on":"")+'"><span>'+x[1]+
@@ -722,6 +1044,7 @@ return '<button data-a="tab" data-id="'+x[0]+'" class="'+
 }).join("");
 
 var n=t?t.items.filter(function(i){return i.packed;}).length:0;
+
 E("head").innerHTML=t?
 '<div data-a="tab" data-id="trips"><b>'+esc(t.name)+' ▾</b></div>'+
 '<div class="progress"><i style="width:'+
@@ -735,11 +1058,18 @@ window.scrollTo(0,y);
 
 function renderModal(){
 var m=ui.modal;
-if(!m){E("modal").innerHTML="";return;}
+
+if(!m){
+E("modal").innerHTML="";
+return;
+}
+
 var t=trip(),h="";
 
 if(m.type==="item"){
-var i=item(t,m.id),k=stockKey(t,i.owner);
+var i=item(t,m.id);
+var k=stockKey(t,i.owner);
+
 h='<h2>Muokkaa tavaraa</h2>'+
 '<label>Nimi</label><input id="mName" value="'+esc(i.name)+'">'+
 '<label>Kappalemäärä</label>'+
@@ -760,19 +1090,25 @@ return opt(b.id,b.name,b.id===i.bag);
 '<button class="btn" data-a="saveItem">Tallenna</button></div>';
 }
 else if(m.type==="pick"){
-var k2=stockKey(t,m.owner),l=library(k2);
+var k2=stockKey(t,m.owner);
+var l=library(k2);
+
 h='<h2>Lisää varastosta</h2>'+
 '<p class="note">Voit lisätä saman tavaran matkalle useamman kerran.</p>';
 
 l.categories.forEach(function(c){
 var a=l.items.filter(function(i){return i.category===c;});
+
 if(!a.length)return;
+
 h+=heading(c);
+
 a.forEach(function(x){
 var selected=!!ui.selected[x.id];
 var already=t.items.filter(function(i){
 return i.owner===m.owner&&key(i.name)===key(x.name);
 }).length;
+
 h+='<div class="row '+(selected?"selected":"")+
 '" data-a="selectStock" data-id="'+x.id+'">'+
 '<span class="check">'+(selected?"✓":"")+'</span>'+
@@ -781,10 +1117,14 @@ h+='<div class="row '+(selected?"selected":"")+
 "</div></div>";
 });
 });
+
 h+='<button class="btn full" data-a="addSelected">Lisää valitut</button>';
 }
 else if(m.type==="stock"){
-var x=library(ui.stock).items.find(function(v){return v.id===m.id;});
+var x=library(ui.stock).items.find(function(v){
+return v.id===m.id;
+});
+
 h='<h2>Muokkaa varaston tavaraa</h2>'+
 '<label>Nimi</label><input id="mName" value="'+esc(x.name)+'">'+
 '<label>Kategoria</label><select id="mCat">'+
@@ -793,16 +1133,14 @@ catOpts(ui.stock,x.category)+'</select>'+
 '<button class="btn danger" data-a="deleteStock">Poista</button>'+
 '<button class="btn" data-a="saveStock">Tallenna</button></div>';
 }
-
-/* UUSI: LAUKUN TAI PUSSIN TÄYTTÖ */
-
 else if(m.type==="fill"){
 var targetBag=bag(t,m.bagId);
 var targetPouch=m.pouchId?
 targetBag.pouches.find(function(q){return q.id===m.pouchId;}):null;
 
 h='<h2>'+esc(targetPouch?
-"🧺 "+targetPouch.name:"🧳 "+targetBag.name+" / Irralliset tavarat")+
+"🧺 "+targetPouch.name:
+"🧳 "+targetBag.name+" / Irralliset tavarat")+
 '</h2>'+
 '<p class="note">Napauta tavaraa lisätäksesi tai poistaaksesi sen. '+
 'Toisesta laukusta siirtäminen kysyy vahvistuksen.</p>';
@@ -811,6 +1149,7 @@ people(t).forEach(function(p){
 var a=t.items.filter(function(i){
 return i.owner===p.id&&i.mode==="pack";
 });
+
 if(!a.length)return;
 
 h+=heading(p.name);
@@ -828,21 +1167,31 @@ h+='<div class="row '+(selected?"selected":"")+
 });
 });
 }
+
 h+='<button class="btn alt full" data-a="close">Sulje</button>';
 
 E("modal").innerHTML=
 '<div class="overlay" data-a="closeBg"><div class="sheet">'+
 h+"</div></div>";
 
-if(m.type==="item")fillPouches(t,item(t,m.id).pouch);
+if(m.type==="item"){
+fillPouches(t,item(t,m.id).pouch);
+}
 }
 
 function fillPouches(t,selected){
-var bs=E("mBag"),ps=E("mPouch"),ms=E("mMode");
+var bs=E("mBag");
+var ps=E("mPouch");
+var ms=E("mMode");
+
 if(!bs||!ps)return;
-var b=bag(t,bs.value),wear=ms.value==="wear";
+
+var b=bag(t,bs.value);
+var wear=ms.value==="wear";
+
 bs.disabled=wear;
 ps.disabled=wear||!b;
+
 ps.innerHTML=opt("","Ei pakkauspussia",!selected)+
 (b&&!wear?b.pouches.map(function(q){
 return opt(q.id,q.name,q.id===selected);
@@ -850,11 +1199,14 @@ return opt(q.id,q.name,q.id===selected);
 }
 
 function close(){
-ui.modal=null;ui.selected={};render();
+ui.modal=null;
+ui.selected={};
+render();
 }
 
 function restore(s){
 var d;
+
 try{
 d=JSON.parse(s);
 if(!d||!Array.isArray(d.trips))throw Error("invalid");
@@ -862,53 +1214,144 @@ if(!d||!Array.isArray(d.trips))throw Error("invalid");
 alert("Varmuuskopio ei ole kelvollinen.");
 return;
 }
+
 if(!confirm("Korvataanko testiversion nykyiset tiedot?"))return;
+
 var old=db;
+
 try{
 db=normalize(d);
-if(!save()){db=old;return;}
-ui.tab="trips";ui.modal=null;render();
+
+if(!save()){
+db=old;
+return;
+}
+
+ui.tab="trips";
+ui.modal=null;
+render();
 }catch(e){
-db=old;alert("Palautus epäonnistui.");
+db=old;
+alert("Palautus epäonnistui.");
 }
 }
+
 function download(){
 var a=document.createElement("a");
+
 a.href=URL.createObjectURL(new Blob(
-[JSON.stringify(db,null,2)],{type:"application/json"}
+[JSON.stringify(db,null,2)],
+{type:"application/json"}
 ));
+
 a.download="pakkauslista-testi-varmuuskopio.json";
+
 document.body.appendChild(a);
-a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+a.click();
+a.remove();
+
+setTimeout(function(){
+URL.revokeObjectURL(a.href);
+},3000);
+}
+
+function refreshCounters(t){
+document.querySelectorAll("[data-packed-count]").forEach(function(node){
+var group=node.dataset.packedCount;
+var items=[];
+
+if(group.indexOf("bag:")===0){
+var bagId=group.slice(4);
+items=t.items.filter(function(x){
+return x.bag===bagId&&x.mode==="pack";
+});
+}
+else if(group.indexOf("pouch:")===0){
+var pouchId=group.slice(6);
+items=t.items.filter(function(x){
+return x.pouch===pouchId;
+});
+}
+else if(group.indexOf("loose:")===0){
+var looseBag=group.slice(6);
+items=t.items.filter(function(x){
+return x.bag===looseBag&&!x.pouch&&x.mode==="pack";
+});
+}
+
+if(group!=="group"){
+node.textContent=packedCount(items);
+}
+});
+
+var n=t.items.filter(function(i){return i.packed;}).length;
+var headerSmall=E("head").querySelector("small");
+
+if(headerSmall){
+headerSmall.textContent="Pakattu "+n+"/"+t.items.length;
+}
+
+var progress=E("head").querySelector(".progress i");
+
+if(progress){
+progress.style.width=
+(t.items.length?100*n/t.items.length:0)+"%";
+}
 }
 
 document.addEventListener("click",function(e){
 var z=e.target.closest("[data-a]");
+
 if(!z)return;
-var a=z.dataset.a,v=z.dataset.id,t=trip(),i,b,q,k,n;
+
+var a=z.dataset.a;
+var v=z.dataset.id;
+var t=trip();
+var i,b,q,k,n;
+
 if(a==="closeBg"&&e.target!==z)return;
 
 switch(a){
+
 case "tab":
-ui.tab=v;ui.modal=null;render();break;
+ui.tab=v;
+ui.modal=null;
+render();
+break;
 
 case "addPerson":
 n=E("personName").value.trim();
 if(!n)return;
-if(t.people.some(function(p){return key(p.name)===key(n);}))
-return alert("Henkilö on jo listalla.");
+
+if(t.people.some(function(p){
+return key(p.name)===key(n);
+})){
+alert("Henkilö on jo listalla.");
+break;
+}
+
 var reg=db.peopleRegistry.find(function(p){
 return key(p.name)===key(n);
 });
+
 if(!reg){
-reg={id:id(),name:n};db.peopleRegistry.push(reg);
+reg={id:id(),name:n};
+db.peopleRegistry.push(reg);
 }
-t.people.push({id:id(),name:n,stockId:reg.id});
-library(reg.id);update();break;
+
+t.people.push({
+id:id(),
+name:n,
+stockId:reg.id
+});
+
+library(reg.id);
+update();
+break;
 
 case "addItem":
 n=E("new-"+v).value.trim();
+
 if(n){
 addItem(t,v,n,E("qty-"+v).value,"pack");
 update();
@@ -917,101 +1360,171 @@ break;
 
 case "pickStock":
 ui.modal={type:"pick",owner:v};
-ui.selected={};renderModal();break;
+ui.selected={};
+renderModal();
+break;
 
 case "selectStock":
 ui.selected[v]=!ui.selected[v];
+
 z.classList.toggle("selected",ui.selected[v]);
+
 var ck=z.querySelector(".check");
 if(ck)ck.textContent=ui.selected[v]?"✓":"";
 break;
 
 case "addSelected":
 var sk=stockKey(t,ui.modal.owner);
+
 library(sk).items.forEach(function(x){
-if(ui.selected[x.id])
+if(ui.selected[x.id]){
 addItem(t,ui.modal.owner,x.name,1,"pack",x.category);
+}
 });
-ui.modal=null;ui.selected={};update();break;
+
+ui.modal=null;
+ui.selected={};
+update();
+break;
 
 case "editItem":
-ui.modal={type:"item",id:v};renderModal();break;
+ui.modal={type:"item",id:v};
+renderModal();
+break;
 
 case "saveItem":
 i=item(t,ui.modal.id);
 n=E("mName").value.trim();
+
 if(!n)return;
+
 var mode=E("mMode").value;
 var bb=mode==="wear"?null:(E("mBag").value||null);
 var pp=bb?(E("mPouch").value||null):null;
 var cc=E("mCat").value;
-i.name=n;i.qty=qty(E("mQty").value);i.mode=mode;
-moveBag(i,bb);i.pouch=pp;
-if(i.pouch&&!bag(t,i.bag).pouches.some(function(x){
-return x.id===i.pouch;
-}))i.pouch=null;
+
+i.name=n;
+i.qty=qty(E("mQty").value);
+i.mode=mode;
+
+moveBag(i,bb);
+i.pouch=pp;
+
+validatePouchReferences(t);
+
 k=stockKey(t,i.owner);
 addStock(k,n,cc);
-ui.modal=null;update();break;
+
+ui.modal=null;
+update();
+break;
 
 case "removeItem":
 if(!confirm("Poistetaanko tavara tältä matkalta?"))return;
+
 t.items=t.items.filter(function(i){
 return i.id!==ui.modal.id;
 });
-ui.modal=null;update();break;
+
+ui.modal=null;
+update();
+break;
 
 case "togglePack":
 i=item(t,v);
+if(!i)break;
+
 i.packed=!i.packed;
 save();
+
 z.classList.toggle("done",i.packed);
-z.querySelector(".check").textContent=i.packed?"✓":"";
+
+var check=z.querySelector(".check");
+if(check)check.textContent=i.packed?"✓":"";
+
+refreshCounters(t);
 break;
 
 case "toggleGroup":
 ui.collapsed[v]=!ui.collapsed[v];
-render();break;
+render();
+break;
 
 case "packView":
-ui.packView=v;render();break;
+ui.packView=v;
+render();
+break;
 
 case "showDone":
-ui.showDone=v==="1";render();break;
+ui.showDone=v==="1";
+render();
+break;
 
 case "chooseBag":
-ui.bag=v;render();break;
+ui.bag=v;
+render();
+break;
 
 case "addBag":
 n=E("bagName").value.trim()||E("bagType").value;
+
 var names=t.bags.map(function(x){return x.name;});
 var base=n,num=2;
-while(names.includes(n))n=base+" "+num++;
+
+while(names.includes(n)){
+n=base+" "+num++;
+}
+
 b={id:id(),name:n,pouches:[]};
-t.bags.push(b);ui.bag=b.id;update();break;
+t.bags.push(b);
+ui.bag=b.id;
+
+update();
+break;
 
 case "renameBag":
 b=bag(t,ui.bag);
 n=prompt("Laukun nimi",b.name);
-if(n&&n.trim()){b.name=n.trim();update();}
+
+if(n&&n.trim()){
+b.name=n.trim();
+update();
+}
 break;
 
 case "deleteBag":
 if(!confirm("Poistetaanko laukku?"))return;
+
 t.items.forEach(function(i){
-if(i.bag===ui.bag)moveBag(i,null);
+if(i.bag===ui.bag){
+moveBag(i,null);
+}
 });
-t.bags=t.bags.filter(function(b){return b.id!==ui.bag;});
-ui.bag=null;update();break;
+
+t.bags=t.bags.filter(function(b){
+return b.id!==ui.bag;
+});
+
+ui.bag=null;
+update();
+break;
 
 case "addPouch":
 n=E("pouchName").value.trim();
 if(!n)return;
-b=bag(t,ui.bag);
-b.pouches.push({id:id(),name:n});
-update();break;
 
-/* UUSI: TÄYTÄ LAUKKUA */
+b=bag(t,ui.bag);
+
+if(b.pouches.some(function(x){
+return key(x.name)===key(n);
+})){
+alert("Samanniminen pussi on jo laukussa.");
+break;
+}
+
+b.pouches.push({id:id(),name:n});
+update();
+break;
 
 case "fillLoose":
 ui.modal={
@@ -1022,8 +1535,6 @@ pouchId:null
 renderModal();
 break;
 
-/* UUSI: TÄYTÄ PUSSIA */
-
 case "fillPouch":
 ui.modal={
 type:"fill",
@@ -1033,18 +1544,15 @@ pouchId:v
 renderModal();
 break;
 
-/* UUSI: TAVARAN SIJOITTAMINEN */
-
 case "toggleTargetItem":
 i=item(t,v);
+
 var m=ui.modal;
 var target=bag(t,m.bagId);
-if(!i||!target)return;
+
+if(!i||!target)break;
 
 if(isInTarget(i,m)){
-/* Poistetaan valitusta paikasta.
-   Tavara jää samaan laukkuun irralliseksi,
-   jos se oli pussissa. */
 if(m.pouchId){
 i.pouch=null;
 }else{
@@ -1053,194 +1561,355 @@ moveBag(i,null);
 }else{
 if(i.bag&&i.bag!==m.bagId){
 var oldBag=bag(t,i.bag);
+
 var question=
-"Siirretäänkö "+i.name+" ("+
-owner(t,i.owner).name+") laukusta "+
+"Siirretäänkö "+i.name+
+" ("+owner(t,i.owner).name+") laukusta "+
 (oldBag?oldBag.name:"toinen laukku")+
 " laukkuun "+target.name+"?";
 
 if(!confirm(question))break;
 }
+
 moveBag(i,m.bagId);
 i.pouch=m.pouchId||null;
 }
 
-/* Pakkausmerkintää ei muuteta. */
+validatePouchReferences(t);
 save();
 
-/* Päivitetään vain valittu rivi. */
-z.classList.toggle("selected",isInTarget(i,m));
-z.querySelector(".check").textContent=
-isInTarget(i,m)?"✓":"";
+var selected=isInTarget(i,m);
 
-var locationText=z.querySelector(".small");
-if(locationText)
-locationText.textContent=location(t,i);
+z.classList.toggle("selected",selected);
+
+var targetCheck=z.querySelector(".check");
+if(targetCheck){
+targetCheck.textContent=selected?"✓":"";
+}
+
+var locationNode=z.querySelector(".small");
+if(locationNode){
+locationNode.textContent=location(t,i);
+}
 break;
 
 case "renamePouch":
 b=bag(t,ui.bag);
 q=b.pouches.find(function(x){return x.id===v;});
+
 n=prompt("Pakkauspussin nimi",q.name);
-if(n&&n.trim()){q.name=n.trim();update();}
+
+if(n&&n.trim()){
+q.name=n.trim();
+update();
+}
 break;
 
 case "deletePouch":
 if(!confirm("Poistetaanko pakkauspussi?"))return;
+
 b=bag(t,ui.bag);
-b.pouches=b.pouches.filter(function(x){return x.id!==v;});
+
+b.pouches=b.pouches.filter(function(x){
+return x.id!==v;
+});
+
 t.items.forEach(function(i){
 if(i.pouch===v)i.pouch=null;
 });
-update();break;
+
+update();
+break;
 
 case "chooseStock":
-ui.stock=v;ui.cat="Kaikki";render();break;
+ui.stock=v;
+ui.cat="Kaikki";
+render();
+break;
 
 case "chooseCat":
-ui.cat=v;render();break;
+ui.cat=v;
+render();
+break;
 
 case "addCat":
 n=E("catName").value.trim();
-if(n&&!library(ui.stock).categories.includes(n)){
-library(ui.stock).categories.push(n);update();
+
+if(n&&!library(ui.stock).categories.some(function(c){
+return key(c)===key(n);
+})){
+library(ui.stock).categories.push(n);
+update();
 }
 break;
 
 case "renameCat":
 if(CATS.includes(ui.cat))break;
+
 k=library(ui.stock);
 n=prompt("Kategorian uusi nimi",ui.cat);
+
 if(!n||!n.trim())break;
+
+n=n.trim();
+
+if(k.categories.some(function(c){
+return key(c)===key(n)&&c!==ui.cat;
+})){
+alert("Kategoria on jo olemassa.");
+break;
+}
+
 k.categories=k.categories.map(function(c){
-return c===ui.cat?n.trim():c;
+return c===ui.cat?n:c;
 });
+
 k.items.forEach(function(x){
-if(x.category===ui.cat)x.category=n.trim();
+if(x.category===ui.cat)x.category=n;
 });
-ui.cat=n.trim();update();break;
+
+ui.cat=n;
+update();
+break;
 
 case "deleteCat":
 if(CATS.includes(ui.cat)||ui.cat==="Kaikki")break;
+
 if(!confirm("Poistetaanko kategoria?"))return;
+
 k=library(ui.stock);
+
 k.items.forEach(function(x){
 if(x.category===ui.cat)x.category="Tavarat";
 });
+
 k.categories=k.categories.filter(function(c){
 return c!==ui.cat;
 });
-ui.cat="Kaikki";update();break;
+
+ui.cat="Kaikki";
+update();
+break;
 
 case "addStock":
 n=E("stockName").value.trim();
+
 if(n){
-addStock(ui.stock,n,E("stockCat").value);
+var added=addStock(ui.stock,n,E("stockCat").value);
+
+if(!added){
+alert("Tavara on jo varastossa.");
+}else{
 update();
+}
 }
 break;
 
 case "editStock":
-ui.modal={type:"stock",id:v};renderModal();break;
+ui.modal={type:"stock",id:v};
+renderModal();
+break;
 
 case "saveStock":
 k=library(ui.stock);
-i=k.items.find(function(x){return x.id===ui.modal.id;});
+
+i=k.items.find(function(x){
+return x.id===ui.modal.id;
+});
+
+if(!i)break;
+
 n=E("mName").value.trim();
-if(!n)return;
-i.name=n;i.category=E("mCat").value;
-ui.modal=null;update();break;
+
+if(!n){
+alert("Anna tavaralle nimi.");
+break;
+}
+
+var duplicate=k.items.some(function(x){
+return x.id!==i.id&&
+normalizeItemName(x.name)===normalizeItemName(n);
+});
+
+if(duplicate){
+alert("Tämä tavara on jo varastossa.");
+break;
+}
+
+i.name=n;
+i.category=E("mCat").value;
+
+ui.modal=null;
+update();
+break;
 
 case "deleteStock":
 if(!confirm("Poistetaanko varastosta?"))return;
+
 k=library(ui.stock);
+
 k.items=k.items.filter(function(x){
 return x.id!==ui.modal.id;
 });
-ui.modal=null;update();break;
+
+ui.modal=null;
+update();
+break;
 
 case "toggleRem":
-q=t.reminders.find(function(x){return x.id===v;});
+q=t.reminders.find(function(x){
+return x.id===v;
+});
+
+if(!q)break;
+
 q.done=!q.done;
 save();
+
 z.classList.toggle("done",q.done);
-z.querySelector(".check").textContent=q.done?"✓":"";
+
+var remCheck=z.querySelector(".check");
+if(remCheck){
+remCheck.textContent=q.done?"✓":"";
+}
 break;
 
 case "deleteRem":
 e.stopPropagation();
-t.reminders=t.reminders.filter(function(x){return x.id!==v;});
-update();break;
+
+t.reminders=t.reminders.filter(function(x){
+return x.id!==v;
+});
+
+update();
+break;
 
 case "addRem":
 n=E("remName").value.trim();
+
 if(n){
-t.reminders.push({id:id(),text:n,done:false});
+t.reminders.push({
+id:id(),
+text:n,
+done:false
+});
 update();
 }
 break;
 
 case "newTrip":
 n=E("tripName").value.trim();
-if(!n)return alert("Anna matkalle nimi.");
+
+if(!n){
+alert("Anna matkalle nimi.");
+break;
+}
+
 var src=db.trips.find(function(x){
 return x.id===E("tripSource").value;
 });
+
 var nt=src?clone(src,n):defaultTrip(n);
-db.trips.push(nt);db.currentId=nt.id;
-ui.tab="list";ui.bag=null;update();break;
+
+db.trips.push(nt);
+db.currentId=nt.id;
+
+ui.tab="list";
+ui.bag=null;
+
+update();
+break;
 
 case "openTrip":
-db.currentId=v;ui.tab="list";ui.bag=null;update();break;
+db.currentId=v;
+ui.tab="list";
+ui.bag=null;
+update();
+break;
 
 case "copyTrip":
-var src2=db.trips.find(function(x){return x.id===v;});
+var src2=db.trips.find(function(x){
+return x.id===v;
+});
+
 n=prompt("Uuden matkan nimi",src2.name+" (kopio)");
+
 if(!n||!n.trim())return;
+
 var cp=clone(src2,n.trim());
-db.trips.push(cp);db.currentId=cp.id;
-ui.tab="list";ui.bag=null;update();break;
+
+db.trips.push(cp);
+db.currentId=cp.id;
+
+ui.tab="list";
+ui.bag=null;
+
+update();
+break;
 
 case "deleteTrip":
 if(!confirm("Poistetaanko matka?"))return;
-db.trips=db.trips.filter(function(x){return x.id!==v;});
-if(db.currentId===v)
+
+db.trips=db.trips.filter(function(x){
+return x.id!==v;
+});
+
+if(db.currentId===v){
 db.currentId=db.trips[0]?db.trips[0].id:null;
-update();break;
+}
+
+update();
+break;
 
 case "backup":
-download();break;
+download();
+break;
 
 case "copyBackup":
-if(navigator.clipboard&&navigator.clipboard.writeText)
+if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(JSON.stringify(db,null,2))
-.then(function(){alert("Kopioitu.");});
-else alert("Käytä tiedostovarmuuskopiota.");
+.then(function(){
+alert("Kopioitu.");
+},function(){
+alert("Kopiointi epäonnistui.");
+});
+}else{
+alert("Käytä tiedostovarmuuskopiota.");
+}
 break;
 
 case "restore":
-restore(E("importText").value);break;
+restore(E("importText").value);
+break;
 
 case "close":
 case "closeBg":
-close();break;
+close();
+break;
 }
 });
 
 document.addEventListener("change",function(e){
 if(ui.modal&&ui.modal.type==="item"&&
-(e.target.id==="mBag"||e.target.id==="mMode"))
+(e.target.id==="mBag"||e.target.id==="mMode")){
 fillPouches(trip(),null);
+}
 
-if(e.target.id==="importFile"&&e.target.files&&e.target.files[0]){
+if(e.target.id==="importFile"&&
+e.target.files&&e.target.files[0]){
 var r=new FileReader();
-r.onload=function(){restore(String(r.result));};
+
+r.onload=function(){
+restore(String(r.result));
+};
+
 r.readAsText(e.target.files[0]);
 }
 });
 
 ui.tab=trip()?"list":"trips";
 render();
+
 })();
 </script>
 </body>
