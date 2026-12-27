@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#394b80">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pakkaus TESTI">
 <title>Pakkauslista</title>
 <style>
 :root{
 --bg:#f5f5fa;
---card:#fff;
+--card:#ffffff;
 --ink:#242b43;
 --mut:#70768a;
 --acc:#394b80;
 --soft:#e9e8f7;
 --line:#e1e3ee;
+--selected:#eef0ff;
+--orange:#b86a18;
 --red:#c34c60
 }
 @media(prefers-color-scheme:dark){
@@ -27,9 +28,12 @@
 --acc:#8799df;
 --soft:#303651;
 --line:#3a4055;
+--selected:#303b60;
+--orange:#f0ad62;
 --red:#f28b98
 }}
 *{box-sizing:border-box}
+html{scroll-behavior:auto}
 body{
 margin:0;
 background:var(--bg);
@@ -68,16 +72,24 @@ align-items:center;
 gap:9px;
 padding:12px;
 border-top:1px solid var(--line);
-min-height:48px
+min-height:48px;
+cursor:pointer
 }
-.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.grow{
+flex:1;
+min-width:0;
+overflow-wrap:anywhere
+}
 .small,.note{
 font-size:13px;
 color:var(--mut);
 line-height:1.5
 }
-.done .grow{text-decoration:line-through;color:var(--mut)}
-.selected{background:var(--soft)}
+.done .grow{
+text-decoration:line-through;
+color:var(--mut)
+}
+.selected{background:var(--selected)}
 .check{
 width:25px;
 height:25px;
@@ -87,19 +99,23 @@ display:grid;
 place-items:center;
 flex:none
 }
-.done .check,.selected .check{
+.selected .check,.done .check{
 background:var(--acc);
 border-color:var(--acc);
 color:white
 }
-.flex{display:flex;align-items:center;gap:7px}
+.flex{
+display:flex;
+align-items:center;
+gap:7px
+}
 .flex>*{min-width:0}
 input,select,textarea{
 font:inherit;
 font-size:16px;
 width:100%;
 min-height:44px;
-padding:9px;
+padding:10px;
 background:var(--bg);
 color:var(--ink);
 border:1px solid var(--line);
@@ -111,22 +127,32 @@ font-size:13px;
 color:var(--mut);
 margin:10px 0 5px
 }
-button{font:inherit;cursor:pointer;touch-action:manipulation}
+button{
+font:inherit;
+cursor:pointer;
+touch-action:manipulation
+}
 .btn{
 background:var(--acc);
 color:white;
 border:0;
 border-radius:9px;
-min-height:44px;
-padding:9px 12px
+padding:10px 12px;
+min-height:44px
 }
-.alt{background:var(--soft);color:var(--acc)}
+.alt{
+background:var(--soft);
+color:var(--acc)
+}
 .danger{
 background:transparent;
 color:var(--red);
 border:1px solid var(--red)
 }
-.full{width:100%;margin-top:8px}
+.full{
+width:100%;
+margin-top:8px
+}
 .icon{
 border:0;
 background:transparent;
@@ -147,14 +173,28 @@ border:1px solid var(--line);
 border-radius:22px;
 background:var(--card);
 color:var(--ink);
-padding:8px 12px;
+padding:9px 12px;
 min-height:42px
 }
-.chip.on{background:var(--acc);color:white}
+.chip.on{
+background:var(--acc);
+color:white;
+border-color:var(--acc)
+}
 .badge{
 font-size:12px;
 border-radius:10px;
 padding:3px 7px;
+background:var(--soft);
+color:var(--acc);
+display:inline-block
+}
+.badge.unassigned{
+background:transparent;
+color:var(--orange);
+border:1px solid var(--orange)
+}
+.badge.wear{
 background:var(--soft);
 color:var(--acc)
 }
@@ -179,8 +219,14 @@ font-size:11px;
 min-height:56px;
 padding:7px 0
 }
-nav button span{display:block;font-size:20px}
-nav button.on{color:var(--acc);font-weight:bold}
+nav button span{
+display:block;
+font-size:20px
+}
+nav button.on{
+color:var(--acc);
+font-weight:bold
+}
 .overlay{
 position:fixed;
 inset:0;
@@ -197,10 +243,15 @@ margin:auto;
 border-radius:18px 18px 0 0;
 padding:16px;
 padding-bottom:calc(16px + env(safe-area-inset-bottom));
-max-height:90vh;
-overflow:auto
+max-height:90dvh;
+overflow:auto;
+overscroll-behavior:contain
 }
-.two{display:flex;gap:8px;margin-top:12px}
+.two{
+display:flex;
+gap:8px;
+margin-top:12px
+}
 .two>*{flex:1}
 h2{font-size:19px;margin:3px 0 12px}
 h3{font-size:17px;margin:0 0 8px}
@@ -252,7 +303,7 @@ var TABS=[
 
 var ui={
 tab:"trips",
-packView:"bags",
+view:"bags",
 bag:null,
 stock:"common",
 cat:"Kaikki",
@@ -263,14 +314,13 @@ collapsed:{}
 };
 
 var db;
-var storageOK=true;
 
 function id(){
 return Math.random().toString(36).slice(2)+Date.now().toString(36);
 }
 
-function E(x){
-return document.getElementById(x);
+function E(s){
+return document.getElementById(s);
 }
 
 function esc(s){
@@ -279,19 +329,15 @@ return "&#"+c.charCodeAt(0)+";";
 });
 }
 
-function normalizeItemName(name){
-return String(name||"")
+function key(s){
+return String(s||"")
 .trim()
 .replace(/\s+/g," ")
 .toLocaleLowerCase("fi");
 }
 
-function key(s){
-return normalizeItemName(s);
-}
-
-function qty(v){
-var n=Number(v);
+function qty(s){
+var n=Number(s);
 return Number.isFinite(n)?
 Math.max(1,Math.min(9999,Math.floor(n))):1;
 }
@@ -316,7 +362,7 @@ return t.people.concat([
 function owner(t,o){
 return people(t).find(function(p){
 return p.id===o;
-})||{name:"Tuntematon"};
+})||{name:"Tuntematon",stockId:"common"};
 }
 
 function bag(t,b){
@@ -332,11 +378,10 @@ return x.id===i;
 }
 
 function stockKey(t,o){
-var p=owner(t,o);
-return p.stockId||"common";
+return owner(t,o).stockId||"common";
 }
 
-function library(k){
+function lib(k){
 if(!db.stocks[k]){
 db.stocks[k]={
 categories:CATS.slice(),
@@ -346,43 +391,47 @@ items:[]
 return db.stocks[k];
 }
 
-function addStock(k,name,category){
-name=String(name||"").trim().replace(/\s+/g," ");
-if(!name)return false;
-
-var stock=library(k);
-category=category||"Tavarat";
-
-if(!stock.categories.includes(category)){
-stock.categories.push(category);
+function catOpts(k,c){
+return lib(k).categories.map(function(x){
+return opt(x,x,x===c);
+}).join("");
 }
 
-var exists=stock.items.some(function(x){
-return normalizeItemName(x.name)===normalizeItemName(name);
+function stockCat(k,n){
+var x=lib(k).items.find(function(i){
+return key(i.name)===key(n);
 });
+return x?x.category:"Tavarat";
+}
 
-if(exists)return false;
+function addStock(k,n,c){
+n=String(n||"").trim().replace(/\s+/g," ");
+if(!n)return false;
 
-stock.items.push({
+var l=lib(k);
+c=c||"Tavarat";
+
+if(!l.categories.includes(c)){
+l.categories.push(c);
+}
+
+if(l.items.some(function(x){
+return key(x.name)===key(n);
+}))return false;
+
+l.items.push({
 id:id(),
-name:name,
-category:category
+name:n,
+category:c
 });
 
 return true;
 }
 
-function stockCategory(k,n){
-var x=library(k).items.find(function(i){
-return normalizeItemName(i.name)===normalizeItemName(n);
-});
-return x?x.category:"Tavarat";
-}
-
-function catOpts(k,c){
-return library(k).categories.map(function(x){
-return opt(x,x,x===c);
-}).join("");
+function count(a){
+return a.filter(function(i){
+return i.packed;
+}).length+"/"+a.length;
 }
 
 function defaultTrip(n){
@@ -403,30 +452,31 @@ return {id:id(),text:s,done:false};
 };
 }
 
-function validatePouchReferences(t){
+function validate(t){
+t.bags.forEach(function(b){
+b.pouches=Array.isArray(b.pouches)?b.pouches:[];
+});
+
 t.items.forEach(function(i){
+i.qty=qty(i.qty);
+i.mode=i.mode==="wear"?"wear":"pack";
+i.packed=!!i.packed;
+
 if(i.mode==="wear"){
 i.bag=null;
 i.pouch=null;
 return;
 }
 
-var currentBag=t.bags.find(function(b){
-return b.id===i.bag;
-});
+var b=bag(t,i.bag);
 
-if(!currentBag){
+if(!b){
 i.bag=null;
 i.pouch=null;
-return;
-}
-
-if(i.pouch){
-var exists=(currentBag.pouches||[]).some(function(p){
+}else if(!b.pouches.some(function(p){
 return p.id===i.pouch;
-});
-
-if(!exists)i.pouch=null;
+})){
+i.pouch=null;
 }
 });
 }
@@ -439,7 +489,7 @@ d.stocks=d.stocks&&typeof d.stocks==="object"?d.stocks:{};
 d.peopleRegistry=Array.isArray(d.peopleRegistry)?
 d.peopleRegistry:[];
 
-function lib(k){
+function l(k){
 if(!d.stocks[k]){
 d.stocks[k]={
 categories:CATS.slice(),
@@ -447,21 +497,23 @@ items:[]
 };
 }
 
-var l=d.stocks[k];
+var x=d.stocks[k];
 
-l.categories=Array.isArray(l.categories)?
-l.categories:CATS.slice();
+x.categories=Array.isArray(x.categories)?
+x.categories:CATS.slice();
 
-l.items=Array.isArray(l.items)?l.items:[];
+x.items=Array.isArray(x.items)?x.items:[];
 
 CATS.forEach(function(c){
-if(!l.categories.includes(c))l.categories.push(c);
+if(!x.categories.includes(c)){
+x.categories.push(c);
+}
 });
 
-return l;
+return x;
 }
 
-lib("common");
+l("common");
 
 d.trips.forEach(function(t){
 t.people=Array.isArray(t.people)?t.people:[];
@@ -504,22 +556,10 @@ name:p.name
 });
 }
 
-lib(p.stockId);
+l(p.stockId);
 });
 
-t.bags.forEach(function(b){
-b.pouches=Array.isArray(b.pouches)?b.pouches:[];
-});
-
-t.items.forEach(function(i){
-i.qty=qty(i.qty);
-i.mode=i.mode==="wear"?"wear":"pack";
-i.packed=!!i.packed;
-i.bag=i.bag||null;
-i.pouch=i.pouch||null;
-});
-
-validatePouchReferences(t);
+validate(t);
 });
 
 if(!d.stockMigrationDone){
@@ -529,14 +569,12 @@ var p=t.people.find(function(x){
 return x.id===i.owner;
 });
 
-var k=p?p.stockId:"common";
-var l=lib(k);
+var s=l(p?p.stockId:"common");
 
-if(i.name&&!l.items.some(function(x){
-return normalizeItemName(x.name)===
-normalizeItemName(i.name);
+if(i.name&&!s.items.some(function(x){
+return key(x.name)===key(i.name);
 })){
-l.items.push({
+s.items.push({
 id:id(),
 name:i.name,
 category:i.category||"Tavarat"
@@ -548,7 +586,7 @@ category:i.category||"Tavarat"
 d.stockMigrationDone=true;
 }
 
-Object.keys(d.stocks).forEach(lib);
+Object.keys(d.stocks).forEach(l);
 
 if(!d.trips.some(function(t){
 return t.id===d.currentId;
@@ -561,10 +599,9 @@ return d;
 
 function load(){
 try{
-var s=localStorage.getItem(KEY);
-return normalize(s?JSON.parse(s):{});
+return normalize(JSON.parse(localStorage.getItem(KEY)||"{}"));
 }catch(e){
-storageOK=false;
+alert("Tallennettuja tietoja ei voitu lukea.");
 return normalize({});
 }
 }
@@ -576,16 +613,13 @@ try{
 localStorage.setItem(KEY,JSON.stringify(db));
 return true;
 }catch(e){
-storageOK=false;
 alert("Tallennus epäonnistui.");
 return false;
 }
 }
 
-if(storageOK)save();
-
 function update(){
-db.trips.forEach(validatePouchReferences);
+db.trips.forEach(validate);
 save();
 render();
 }
@@ -635,26 +669,20 @@ packed:false
 });
 
 x.reminders=t.reminders.map(function(r){
-return {
-id:id(),
-text:r.text,
-done:false
-};
+return {id:id(),text:r.text,done:false};
 });
 
 return x;
 }
 
-function addItem(t,o,n,q,mode,c){
+function addItem(t,o,n,q,c){
 n=String(n||"").trim().replace(/\s+/g," ");
 if(!n)return;
 
-var k=stockKey(t,o);
-
 addStock(
-k,
+stockKey(t,o),
 n,
-c||stockCategory(k,n)
+c||stockCat(stockKey(t,o),n)
 );
 
 t.items.push({
@@ -662,7 +690,7 @@ id:id(),
 owner:o,
 name:n,
 qty:qty(q),
-mode:mode||"pack",
+mode:"pack",
 bag:null,
 pouch:null,
 packed:false
@@ -678,12 +706,17 @@ function heading(s){
 return '<div class="section">'+esc(s)+'</div>';
 }
 
-function packedCount(items){
-var done=items.filter(function(i){
-return i.packed;
-}).length;
+function loc(t,i){
+if(i.mode==="wear")return "Päällä lähtiessä";
 
-return done+"/"+items.length;
+var b=bag(t,i.bag);
+if(!b)return "Ei vielä laukussa";
+
+var q=b.pouches.find(function(x){
+return x.id===i.pouch;
+});
+
+return b.name+(q?" / "+q.name:" / Irralliset tavarat");
 }
 
 function checkRow(t,i){
@@ -697,18 +730,11 @@ return '<div class="row '+(i.packed?"done":"")+
 }
 
 function listRow(t,i){
-var b=bag(t,i.bag);
-var q=b&&b.pouches.find(function(x){
-return x.id===i.pouch;
-});
-
-var loc=i.mode==="wear"?"Päällä lähtiessä":
-b?b.name+(q?" / "+q.name:""):"Ei laukkua";
-
 return '<div class="row" data-a="editItem" data-id="'+i.id+'">'+
 '<div class="grow">'+esc(i.name)+
 (i.qty>1?" · "+i.qty+" kpl":"")+
-'<div class="small">'+esc(loc)+'</div></div>✎</div>';
+'<div class="small">'+esc(loc(t,i))+
+'</div></div>✎</div>';
 }
 
 function viewList(t){
@@ -718,9 +744,12 @@ var h='<div class="card pad flex">'+
 
 people(t).forEach(function(p){
 h+='<section class="card">'+heading(p.name)+
-'<div class="pad"><button class="btn alt full" '+
-'data-a="pickStock" data-id="'+p.id+'">'+
-'+ Lisää varastosta</button></div>';
+'<div class="pad">'+
+'<button class="btn alt full" data-a="pickStock" data-id="'+p.id+'">'+
+'+ Lisää varastosta</button>'+
+'<button class="btn alt full" data-a="chooseWear" data-id="'+p.id+'">'+
+'👕 Valitse päälle lähtiessä</button>'+
+'</div>';
 
 t.items.filter(function(i){
 return i.owner===p.id;
@@ -730,7 +759,7 @@ h+=listRow(t,i);
 
 h+='<div class="pad flex">'+
 '<input id="new-'+p.id+'" class="grow" placeholder="Uusi tavara tai vaate">'+
-'<input id="qty-'+p.id+'" style="width:64px" type="number" min="1" value="1">'+
+'<input id="qty-'+p.id+'" type="number" min="1" value="1" style="width:65px">'+
 '<button class="btn" data-a="addItem" data-id="'+p.id+'">+</button>'+
 '</div></section>';
 });
@@ -738,15 +767,14 @@ h+='<div class="pad flex">'+
 return h;
 }
 
-function group(t,label,items,groupId){
-if(!items.length)return "";
+function group(t,title,a,gid){
+if(!a.length)return "";
 
-var h='<section class="card">'+
-'<div class="section">'+esc(label)+
-' · <span data-packed-count="'+esc(groupId)+'">'+
-packedCount(items)+'</span></div>';
+var h='<section class="card"><div class="section">'+
+esc(title)+' · <span data-count="'+esc(gid)+'">'+
+count(a)+'</span></div>';
 
-items.forEach(function(i){
+a.forEach(function(i){
 if(ui.showDone||!i.packed)h+=checkRow(t,i);
 });
 
@@ -754,18 +782,38 @@ return h+"</section>";
 }
 
 function viewPack(t){
-var h='<div class="chips">'+
-'<button class="chip '+(ui.packView==="bags"?"on":"")+
-'" data-a="packView" data-id="bags">Laukuittain</button>'+
-'<button class="chip '+(ui.packView==="people"?"on":"")+
-'" data-a="packView" data-id="people">Henkilöittäin</button></div>'+
-'<div class="chips">'+
+var h='<div class="chips">';
+
+[
+["bags","🧳 Laukuittain"],
+["people","👤 Henkilöittäin"],
+["wear","👕 Päällä lähtiessä"]
+].forEach(function(x){
+h+='<button class="chip '+(ui.view===x[0]?"on":"")+
+'" data-a="packView" data-id="'+x[0]+'">'+x[1]+"</button>";
+});
+
+h+='</div><div class="chips">'+
 '<button class="chip '+(!ui.showDone?"on":"")+
 '" data-a="showDone" data-id="0">Pakattavat</button>'+
 '<button class="chip '+(ui.showDone?"on":"")+
 '" data-a="showDone" data-id="1">Myös pakatut</button></div>';
 
-if(ui.packView==="people"){
+if(ui.view==="wear"){
+people(t).forEach(function(p){
+h+=group(
+t,
+p.name,
+t.items.filter(function(i){
+return i.owner===p.id&&i.mode==="wear";
+}),
+"wearowner:"+p.id
+);
+});
+return h;
+}
+
+if(ui.view==="people"){
 people(t).forEach(function(p){
 h+=group(
 t,
@@ -773,7 +821,7 @@ p.name,
 t.items.filter(function(i){
 return i.owner===p.id;
 }),
-"person:"+p.id
+"owner:"+p.id
 );
 });
 return h;
@@ -784,9 +832,9 @@ var a=t.items.filter(function(i){
 return i.mode==="pack"&&i.bag===b.id;
 });
 
-h+='<div class="card"><div class="section">🧳 '+
-esc(b.name)+' · <span data-packed-count="bag:'+b.id+'">'+
-packedCount(a)+'</span></div>';
+h+='<section class="card"><div class="section">🧳 '+
+esc(b.name)+' · <span data-count="bag:'+b.id+'">'+
+count(a)+'</span></div>';
 
 b.pouches.forEach(function(q){
 var sub=a.filter(function(i){
@@ -794,9 +842,8 @@ return i.pouch===q.id;
 });
 
 h+='<div class="row" data-a="toggleGroup" data-id="'+q.id+'">'+
-'<div class="grow"><b>🧺 '+esc(q.name)+
-'</b> · <span data-packed-count="pouch:'+q.id+'">'+
-packedCount(sub)+'</span></div>'+
+'<div class="grow"><b>🧺 '+esc(q.name)+'</b> · '+
+'<span data-count="pouch:'+q.id+'">'+count(sub)+'</span></div>'+
 '<span>'+(ui.collapsed[q.id]?"▸":"▾")+"</span></div>";
 
 if(!ui.collapsed[q.id]){
@@ -811,14 +858,13 @@ return !i.pouch;
 });
 
 h+='<div class="section">Irralliset tavarat · '+
-'<span data-packed-count="loose:'+b.id+'">'+
-packedCount(loose)+'</span></div>';
+'<span data-count="loose:'+b.id+'">'+count(loose)+'</span></div>';
 
 loose.forEach(function(i){
 if(ui.showDone||!i.packed)h+=checkRow(t,i);
 });
 
-h+="</div>";
+h+="</section>";
 });
 
 h+=group(
@@ -832,7 +878,7 @@ return i.mode==="pack"&&!i.bag;
 
 h+=group(
 t,
-"👕 Päällä lähtiessä",
+"Päällä lähtiessä",
 t.items.filter(function(i){
 return i.mode==="wear";
 }),
@@ -842,36 +888,19 @@ return i.mode==="wear";
 return h;
 }
 
-function location(t,i){
-if(i.mode==="wear")return "Päällä lähtiessä";
-
-var b=bag(t,i.bag);
-if(!b)return "Ei vielä laukussa";
-
-var q=b.pouches.find(function(x){
-return x.id===i.pouch;
-});
-
-return b.name+(q?" / "+q.name:" / Irralliset tavarat");
-}
-
-function isInTarget(i,m){
-return i.bag===m.bagId &&
-(i.pouch||null)===(m.pouchId||null);
-}
-
 function viewBags(t){
 var h='<div class="chips">';
 
 t.bags.forEach(function(b){
 h+='<button class="chip '+(ui.bag===b.id?"on":"")+
-'" data-a="chooseBag" data-id="'+b.id+'">'+esc(b.name)+"</button>";
+'" data-a="chooseBag" data-id="'+b.id+'">'+
+esc(b.name)+'</button>';
 });
 
 h+='</div><div class="card pad"><h3>Lisää laukku</h3>'+
-'<select id="bagType">'+BAGS.map(function(n){
-return opt(n,n,false);
-}).join("")+'</select>'+
+'<select id="bagType">'+
+BAGS.map(function(n){return opt(n,n,false);}).join("")+
+'</select>'+
 '<input id="bagName" placeholder="Tai oma nimi">'+
 '<button class="btn full" data-a="addBag">Lisää laukku</button></div>';
 
@@ -888,13 +917,7 @@ h+='<section class="card">'+heading(b.name)+
 '<div class="pad">'+
 '<button class="btn alt" data-a="renameBag">Nimeä</button> '+
 '<button class="btn danger" data-a="deleteBag">Poista laukku</button>'+
-'<h3 style="margin-top:15px">Irralliset tavarat</h3>';
-
-var loose=t.items.filter(function(i){
-return i.bag===b.id&&!i.pouch&&i.mode==="pack";
-});
-
-h+='<p class="note">'+loose.length+' tavaraa suoraan laukussa.</p>'+
+'<h3 style="margin-top:15px">Irralliset tavarat</h3>'+
 '<button class="btn alt full" data-a="fillLoose">+ Täytä laukkua</button>'+
 '<h3 style="margin-top:18px">Pakkauspussit</h3>'+
 '<div class="flex">'+
@@ -902,15 +925,10 @@ h+='<p class="note">'+loose.length+' tavaraa suoraan laukussa.</p>'+
 '<button class="btn" data-a="addPouch">Lisää</button></div></div>';
 
 b.pouches.forEach(function(q){
-var n=t.items.filter(function(i){
-return i.bag===b.id&&i.pouch===q.id;
-}).length;
-
-h+='<div class="row"><div class="grow">🧺 '+
-esc(q.name)+" · "+n+" tavaraa</div>"+
+h+='<div class="row"><div class="grow">🧺 '+esc(q.name)+'</div>'+
 '<button class="btn alt" data-a="fillPouch" data-id="'+q.id+'">Täytä</button>'+
-'<button class="icon" data-a="renamePouch" data-id="'+q.id+'">✎</button>'+
-'<button class="icon" data-a="deletePouch" data-id="'+q.id+'">×</button></div>';
+'<button class="btn alt" data-a="renamePouch" data-id="'+q.id+'">✎</button>'+
+'<button class="btn danger" data-a="deletePouch" data-id="'+q.id+'">×</button></div>';
 });
 
 h+="</section>";
@@ -951,13 +969,13 @@ return x.id===ui.stock;
 ui.stock="common";
 }
 
-var l=library(ui.stock);
+var l=lib(ui.stock);
 var h='<div class="chips">';
 
 choices.forEach(function(p){
 h+='<button class="chip '+(ui.stock===p.id?"on":"")+
 '" data-a="chooseStock" data-id="'+esc(p.id)+'">'+
-esc(p.name)+"</button>";
+esc(p.name)+'</button>';
 });
 
 h+='</div><div class="card pad"><h3>Kategoriat</h3><div class="chips">'+
@@ -966,7 +984,8 @@ h+='</div><div class="card pad"><h3>Kategoriat</h3><div class="chips">'+
 
 l.categories.forEach(function(c){
 h+='<button class="chip '+(ui.cat===c?"on":"")+
-'" data-a="chooseCat" data-id="'+esc(c)+'">'+esc(c)+"</button>";
+'" data-a="chooseCat" data-id="'+esc(c)+'">'+
+esc(c)+'</button>';
 });
 
 h+='</div><div class="flex">'+
@@ -993,7 +1012,7 @@ return a.name.localeCompare(b.name,"fi");
 }).forEach(function(i){
 h+='<div class="row"><div class="grow">'+esc(i.name)+
 '<div class="small">'+esc(i.category)+'</div></div>'+
-'<button class="icon" data-a="editStock" data-id="'+i.id+'">✎</button></div>';
+'<button class="btn alt" data-a="editStock" data-id="'+i.id+'">✎</button></div>';
 });
 
 return h+"</section>";
@@ -1007,7 +1026,7 @@ h+='<div class="row '+(r.done?"done":"")+
 '" data-a="toggleRem" data-id="'+r.id+'">'+
 '<span class="check">'+(r.done?"✓":"")+'</span>'+
 '<div class="grow">'+esc(r.text)+'</div>'+
-'<button class="icon" data-a="deleteRem" data-id="'+r.id+'">×</button></div>';
+'<button class="btn alt" data-a="deleteRem" data-id="'+r.id+'">×</button></div>';
 });
 
 return h+'<div class="pad flex">'+
@@ -1021,9 +1040,9 @@ var h='<section class="card">'+heading("Matkat");
 db.trips.forEach(function(t){
 h+='<div class="row"><div class="grow" data-a="openTrip" data-id="'+t.id+'">'+
 '<b>'+esc(t.name)+'</b><div class="small">Pakattu '+
-packedCount(t.items)+'</div></div>'+
-'<button class="icon" data-a="copyTrip" data-id="'+t.id+'">⧉</button>'+
-'<button class="icon" data-a="deleteTrip" data-id="'+t.id+'">×</button></div>';
+count(t.items)+'</div></div>'+
+'<button class="btn alt" data-a="copyTrip" data-id="'+t.id+'">⧉</button>'+
+'<button class="btn danger" data-a="deleteTrip" data-id="'+t.id+'">×</button></div>';
 });
 
 h+='</section><section class="card pad"><h3>Uusi matka</h3>'+
@@ -1036,15 +1055,13 @@ return opt(t.id,"Kopioi: "+t.name,false);
 '<button class="btn full" data-a="newTrip">Luo matka</button></section>';
 
 return h+'<section class="card pad"><h3>Varmuuskopio</h3>'+
-'<p class="note">Sisältää testimatkat, varastot, kategoriat, laukut ja pussit.</p>'+
 '<button class="btn full" data-a="backup">Vie varmuuskopio</button>'+
 '<button class="btn alt full" data-a="copyBackup">Kopioi tekstinä</button>'+
 '<label>Palauta tiedostosta</label>'+
 '<input id="importFile" type="file" accept=".json,application/json">'+
-'<label>Tai liitä varmuuskopio tähän</label>'+
+'<label>Tai liitä varmuuskopio</label>'+
 '<textarea id="importText" rows="4"></textarea>'+
-'<button class="btn alt full" data-a="restore">Palauta tekstistä</button>'+
-"</section>";
+'<button class="btn alt full" data-a="restore">Palauta tekstistä</button></section>';
 }
 
 function render(){
@@ -1053,22 +1070,17 @@ var t=trip();
 
 if(!t&&ui.tab!=="trips")ui.tab="trips";
 
-var h=ui.tab==="trips"?viewTrips():
+E("app").innerHTML=
+ui.tab==="trips"?viewTrips():
 ui.tab==="list"?viewList(t):
 ui.tab==="pack"?viewPack(t):
 ui.tab==="bags"?viewBags(t):
 ui.tab==="stock"?viewStock():viewRem(t);
 
-if(!storageOK){
-h='<div class="card pad">⚠️ Tallennus ei ole käytössä.</div>'+h;
-}
-
-E("app").innerHTML=h;
-
 E("nav").innerHTML=TABS.map(function(x){
-return '<button data-a="tab" data-id="'+x[0]+'" class="'+
-(ui.tab===x[0]?"on":"")+'"><span>'+x[1]+
-"</span>"+x[2]+"</button>";
+return '<button class="navbtn '+(ui.tab===x[0]?"on":"")+
+'" data-a="tab" data-id="'+x[0]+'"><span>'+
+x[1]+'</span>'+x[2]+'</button>';
 }).join("");
 
 var n=t?t.items.filter(function(i){
@@ -1079,11 +1091,46 @@ E("head").innerHTML=t?
 '<div data-a="tab" data-id="trips"><b>'+esc(t.name)+' ▾</b></div>'+
 '<div class="progress"><i style="width:'+
 (t.items.length?100*n/t.items.length:0)+'%"></i></div>'+
-"<small>Pakattu "+n+"/"+t.items.length+"</small>":
-"<b>Pakkauslista TESTI</b>";
+'<small>Pakattu '+n+'/'+t.items.length+'</small>':
+'<b>Pakkauslista TESTI</b>';
 
 renderModal();
 window.scrollTo(0,y);
+}
+
+function fillPouches(t,sel){
+var bs=E("mBag");
+var ps=E("mPouch");
+var ms=E("mMode");
+
+if(!bs||!ps)return;
+
+var b=bag(t,bs.value);
+var wear=ms.value==="wear";
+
+bs.disabled=wear;
+ps.disabled=wear||!b;
+
+ps.innerHTML=opt("","Ei pakkauspussia",!sel)+
+(b&&!wear?b.pouches.map(function(q){
+return opt(q.id,q.name,q.id===sel);
+}).join(""):"");
+}
+
+function categoryOf(t,i){
+return stockCat(stockKey(t,i.owner),i.name);
+}
+
+function locationBadge(t,i){
+if(i.mode==="wear"){
+return '<span class="badge wear">👕 Päällä lähtiessä</span>';
+}
+
+if(!i.bag){
+return '<span class="badge unassigned">Sijoittamatta</span>';
+}
+
+return '<span class="badge">'+esc(loc(t,i))+'</span>';
 }
 
 function renderModal(){
@@ -1105,11 +1152,11 @@ h='<h2>Muokkaa tavaraa</h2>'+
 '<label>Kappalemäärä</label>'+
 '<input id="mQty" type="number" min="1" max="9999" value="'+i.qty+'">'+
 '<label>Kategoria</label><select id="mCat">'+
-catOpts(k,stockCategory(k,i.name))+'</select>'+
+catOpts(k,stockCat(k,i.name))+'</select>'+
 '<label>Tyyppi</label><select id="mMode">'+
-opt("pack","🧳 Laukkuun",i.mode==="pack")+
-opt("wear","👕 Päällä lähtiessä",i.mode==="wear")+
-'</select><label>Matkalaukku</label><select id="mBag">'+
+opt("pack","Laukkuun",i.mode==="pack")+
+opt("wear","Päällä lähtiessä",i.mode==="wear")+
+'</select><label>Laukku</label><select id="mBag">'+
 opt("","Ei laukkua",!i.bag)+
 t.bags.map(function(b){
 return opt(b.id,b.name,b.id===i.bag);
@@ -1119,12 +1166,12 @@ return opt(b.id,b.name,b.id===i.bag);
 '<button class="btn danger" data-a="removeItem">Poista</button>'+
 '<button class="btn" data-a="saveItem">Tallenna</button></div>';
 }
+
 else if(m.type==="pick"){
-var k2=stockKey(t,m.owner);
-var l=library(k2);
+var l=lib(stockKey(t,m.owner));
 
 h='<h2>Lisää varastosta</h2>'+
-'<p class="note">Voit lisätä saman tavaran matkalle useamman kerran.</p>';
+'<p class="small">Saman tavaran voi lisätä matkalle useammalle riville.</p>';
 
 l.categories.forEach(function(c){
 var a=l.items.filter(function(i){
@@ -1137,27 +1184,56 @@ h+=heading(c);
 
 a.forEach(function(x){
 var selected=!!ui.selected[x.id];
-var already=t.items.filter(function(i){
-return i.owner===m.owner&&key(i.name)===key(x.name);
-}).length;
 
 h+='<div class="row '+(selected?"selected":"")+
 '" data-a="selectStock" data-id="'+x.id+'">'+
 '<span class="check">'+(selected?"✓":"")+'</span>'+
-'<div class="grow">'+esc(x.name)+
-(already?'<div class="small">Jo matkalla: '+already+" riviä</div>":"")+
-"</div></div>";
+'<div class="grow">'+esc(x.name)+'</div></div>';
 });
 });
 
 h+='<button class="btn full" data-a="addSelected">Lisää valitut</button>';
 }
-else if(m.type==="stock"){
-var x=library(ui.stock).items.find(function(v){
-return v.id===m.id;
+
+else if(m.type==="wear"){
+h='<h2>👕 Valitse päälle lähtiessä</h2>'+
+'<p class="small">Valitse vaatteet kategorioittain. Voit napauttaa useita peräkkäin.</p>';
+
+var wearItems=t.items.filter(function(i){
+return i.owner===m.owner;
 });
 
-h='<h2>Muokkaa varaston tavaraa</h2>'+
+var stock=lib(stockKey(t,m.owner));
+
+stock.categories.forEach(function(c){
+var a=wearItems.filter(function(i){
+return categoryOf(t,i)===c;
+});
+
+if(!a.length)return;
+
+h+=heading(c);
+
+a.forEach(function(i){
+var selected=i.mode==="wear";
+
+h+='<div class="row '+(selected?"selected":"")+
+'" data-a="toggleWear" data-id="'+i.id+'">'+
+'<span class="check">'+(selected?"✓":"")+'</span>'+
+'<div class="grow">'+esc(i.name)+
+(i.qty>1?" · "+i.qty+" kpl":"")+
+'<div class="small">'+esc(loc(t,i))+
+'</div></div></div>';
+});
+});
+}
+
+else if(m.type==="stock"){
+var x=lib(ui.stock).items.find(function(i){
+return i.id===m.id;
+});
+
+h='<h2>Muokkaa varastotavaraa</h2>'+
 '<label>Nimi</label><input id="mName" value="'+esc(x.name)+'">'+
 '<label>Kategoria</label><select id="mCat">'+
 catOpts(ui.stock,x.category)+'</select>'+
@@ -1165,23 +1241,30 @@ catOpts(ui.stock,x.category)+'</select>'+
 '<button class="btn danger" data-a="deleteStock">Poista</button>'+
 '<button class="btn" data-a="saveStock">Tallenna</button></div>';
 }
+
 else if(m.type==="fill"){
-var targetBag=bag(t,m.bagId);
-var targetPouch=m.pouchId?
-targetBag.pouches.find(function(q){
-return q.id===m.pouchId;
+var b=bag(t,m.bagId);
+var q=m.pouchId?
+b.pouches.find(function(x){
+return x.id===m.pouchId;
 }):null;
 
-h='<h2>'+esc(targetPouch?
-"🧺 "+targetPouch.name:
-"🧳 "+targetBag.name+" / Irralliset tavarat")+
+h='<h2>'+(q?
+"🧺 "+esc(q.name):
+"🧳 "+esc(b.name)+" / Irralliset tavarat")+
 '</h2>'+
-'<p class="note">Napauta tavaraa lisätäksesi tai poistaaksesi sen. '+
-'Toisesta laukusta siirtäminen kysyy vahvistuksen.</p>';
+'<p class="small">Sijoittamattomat ensin. Valitut näkyvät sinisellä. Myös päälle puettavat voi siirtää laukkuun.</p>';
 
 people(t).forEach(function(p){
 var a=t.items.filter(function(i){
-return i.owner===p.id&&i.mode==="pack";
+return i.owner===p.id;
+}).sort(function(a,b){
+function priority(i){
+if(i.mode==="pack"&&!i.bag)return 0;
+if(i.mode==="wear")return 1;
+return 2;
+}
+return priority(a)-priority(b);
 });
 
 if(!a.length)return;
@@ -1189,14 +1272,17 @@ if(!a.length)return;
 h+=heading(p.name);
 
 a.forEach(function(i){
-var selected=isInTarget(i,m);
+var selected=
+i.mode==="pack"&&
+i.bag===m.bagId&&
+(i.pouch||null)===(m.pouchId||null);
 
 h+='<div class="row '+(selected?"selected":"")+
-'" data-a="toggleTargetItem" data-id="'+i.id+'">'+
+'" data-a="toggleTarget" data-id="'+i.id+'">'+
 '<span class="check">'+(selected?"✓":"")+'</span>'+
 '<div class="grow">'+esc(i.name)+
 (i.qty>1?" · "+i.qty+" kpl":"")+
-'<div class="small">'+esc(location(t,i))+
+'<div class="small">'+locationBadge(t,i)+
 '</div></div></div>';
 });
 });
@@ -1213,29 +1299,71 @@ fillPouches(t,item(t,m.id).pouch);
 }
 }
 
-function fillPouches(t,selected){
-var bs=E("mBag");
-var ps=E("mPouch");
-var ms=E("mMode");
-
-if(!bs||!ps)return;
-
-var b=bag(t,bs.value);
-var wear=ms.value==="wear";
-
-bs.disabled=wear;
-ps.disabled=wear||!b;
-
-ps.innerHTML=opt("","Ei pakkauspussia",!selected)+
-(b&&!wear?b.pouches.map(function(q){
-return opt(q.id,q.name,q.id===selected);
-}).join(""):"");
-}
-
 function close(){
 ui.modal=null;
 ui.selected={};
 render();
+}
+
+function refreshCounters(t){
+document.querySelectorAll("[data-count]").forEach(function(node){
+var s=node.dataset.count;
+var a=[];
+
+if(s.indexOf("bag:")===0){
+a=t.items.filter(function(i){
+return i.mode==="pack"&&i.bag===s.slice(4);
+});
+}
+else if(s.indexOf("pouch:")===0){
+a=t.items.filter(function(i){
+return i.pouch===s.slice(6);
+});
+}
+else if(s.indexOf("loose:")===0){
+a=t.items.filter(function(i){
+return i.mode==="pack"&&i.bag===s.slice(6)&&!i.pouch;
+});
+}
+else if(s.indexOf("owner:")===0){
+a=t.items.filter(function(i){
+return i.owner===s.slice(6);
+});
+}
+else if(s.indexOf("wearowner:")===0){
+a=t.items.filter(function(i){
+return i.mode==="wear"&&i.owner===s.slice(10);
+});
+}
+else if(s==="wear"){
+a=t.items.filter(function(i){
+return i.mode==="wear";
+});
+}
+else if(s==="unassigned"){
+a=t.items.filter(function(i){
+return i.mode==="pack"&&!i.bag;
+});
+}
+
+node.textContent=count(a);
+});
+
+var n=t.items.filter(function(i){
+return i.packed;
+}).length;
+
+var small=E("head").querySelector("small");
+var progress=E("head").querySelector(".progress i");
+
+if(small){
+small.textContent="Pakattu "+n+"/"+t.items.length;
+}
+
+if(progress){
+progress.style.width=
+(t.items.length?100*n/t.items.length:0)+"%";
+}
 }
 
 function restore(s){
@@ -1245,28 +1373,26 @@ try{
 d=JSON.parse(s);
 if(!d||!Array.isArray(d.trips))throw Error("invalid");
 }catch(e){
-alert("Varmuuskopio ei ole kelvollinen.");
+alert("Varmuuskopio ei ole kelvollinen");
 return;
 }
 
-if(!confirm("Korvataanko testiversion nykyiset tiedot?"))return;
+if(!confirm("Korvataanko testin nykyiset tiedot?"))return;
 
 var old=db;
 
 try{
 db=normalize(d);
-
 if(!save()){
 db=old;
 return;
 }
-
 ui.tab="trips";
 ui.modal=null;
 render();
 }catch(e){
 db=old;
-alert("Palautus epäonnistui.");
+alert("Palautus epäonnistui");
 }
 }
 
@@ -1289,74 +1415,8 @@ URL.revokeObjectURL(a.href);
 },3000);
 }
 
-function refreshCounters(t){
-document.querySelectorAll("[data-packed-count]").forEach(function(node){
-var group=node.dataset.packedCount;
-var items=[];
-
-if(group.indexOf("bag:")===0){
-var bagId=group.slice(4);
-
-items=t.items.filter(function(x){
-return x.bag===bagId&&x.mode==="pack";
-});
-}
-else if(group.indexOf("pouch:")===0){
-var pouchId=group.slice(6);
-
-items=t.items.filter(function(x){
-return x.pouch===pouchId;
-});
-}
-else if(group.indexOf("loose:")===0){
-var looseBag=group.slice(6);
-
-items=t.items.filter(function(x){
-return x.bag===looseBag&&!x.pouch&&x.mode==="pack";
-});
-}
-else if(group.indexOf("person:")===0){
-var personId=group.slice(7);
-
-items=t.items.filter(function(x){
-return x.owner===personId;
-});
-}
-else if(group==="unassigned"){
-items=t.items.filter(function(x){
-return x.mode==="pack"&&!x.bag;
-});
-}
-else if(group==="wear"){
-items=t.items.filter(function(x){
-return x.mode==="wear";
-});
-}
-
-node.textContent=packedCount(items);
-});
-
-var n=t.items.filter(function(i){
-return i.packed;
-}).length;
-
-var headerSmall=E("head").querySelector("small");
-
-if(headerSmall){
-headerSmall.textContent="Pakattu "+n+"/"+t.items.length;
-}
-
-var progress=E("head").querySelector(".progress i");
-
-if(progress){
-progress.style.width=
-(t.items.length?100*n/t.items.length:0)+"%";
-}
-}
-
 document.addEventListener("click",function(e){
 var z=e.target.closest("[data-a]");
-
 if(!z)return;
 
 var a=z.dataset.a;
@@ -1381,7 +1441,7 @@ if(!n)return;
 if(t.people.some(function(p){
 return key(p.name)===key(n);
 })){
-alert("Henkilö on jo listalla.");
+alert("Henkilö on jo listalla");
 break;
 }
 
@@ -1400,7 +1460,7 @@ name:n,
 stockId:reg.id
 });
 
-library(reg.id);
+lib(reg.id);
 update();
 break;
 
@@ -1408,7 +1468,7 @@ case "addItem":
 n=E("new-"+v).value.trim();
 
 if(n){
-addItem(t,v,n,E("qty-"+v).value,"pack");
+addItem(t,v,n,E("qty-"+v).value);
 update();
 }
 break;
@@ -1421,25 +1481,55 @@ break;
 
 case "selectStock":
 ui.selected[v]=!ui.selected[v];
-
 z.classList.toggle("selected",ui.selected[v]);
-
-var ck=z.querySelector(".check");
-if(ck)ck.textContent=ui.selected[v]?"✓":"";
+z.querySelector(".check").textContent=
+ui.selected[v]?"✓":"";
 break;
 
 case "addSelected":
 var sk=stockKey(t,ui.modal.owner);
 
-library(sk).items.forEach(function(x){
+lib(sk).items.forEach(function(x){
 if(ui.selected[x.id]){
-addItem(t,ui.modal.owner,x.name,1,"pack",x.category);
+addItem(t,ui.modal.owner,x.name,1,x.category);
 }
 });
 
 ui.modal=null;
 ui.selected={};
 update();
+break;
+
+case "chooseWear":
+ui.modal={type:"wear",owner:v};
+renderModal();
+break;
+
+case "toggleWear":
+i=item(t,v);
+if(!i)break;
+
+if(i.mode==="wear"){
+i.mode="pack";
+i.bag=null;
+i.pouch=null;
+}else{
+i.mode="wear";
+i.bag=null;
+i.pouch=null;
+}
+
+validate(t);
+save();
+
+var selected=i.mode==="wear";
+
+z.classList.toggle("selected",selected);
+z.querySelector(".check").textContent=
+selected?"✓":"";
+
+var label=z.querySelector(".small");
+if(label)label.textContent=loc(t,i);
 break;
 
 case "editItem":
@@ -1450,7 +1540,6 @@ break;
 case "saveItem":
 i=item(t,ui.modal.id);
 n=E("mName").value.trim();
-
 if(!n)return;
 
 var mode=E("mMode").value;
@@ -1465,18 +1554,16 @@ i.mode=mode;
 moveBag(i,bb);
 i.pouch=pp;
 
-validatePouchReferences(t);
+validate(t);
 
 k=stockKey(t,i.owner);
 addStock(k,n,cc);
 
-var existing=library(k).items.find(function(x){
-return normalizeItemName(x.name)===normalizeItemName(n);
+var st=lib(k).items.find(function(x){
+return key(x.name)===key(n);
 });
 
-if(existing){
-existing.category=cc;
-}
+if(st)st.category=cc;
 
 ui.modal=null;
 update();
@@ -1501,9 +1588,8 @@ i.packed=!i.packed;
 save();
 
 z.classList.toggle("done",i.packed);
-
-var check=z.querySelector(".check");
-if(check)check.textContent=i.packed?"✓":"";
+z.querySelector(".check").textContent=
+i.packed?"✓":"";
 
 refreshCounters(t);
 break;
@@ -1514,7 +1600,7 @@ render();
 break;
 
 case "packView":
-ui.packView=v;
+ui.view=v;
 render();
 break;
 
@@ -1531,7 +1617,10 @@ break;
 case "addBag":
 n=E("bagName").value.trim()||E("bagType").value;
 
-var names=t.bags.map(function(x){return x.name;});
+var names=t.bags.map(function(x){
+return x.name;
+});
+
 var base=n,num=2;
 
 while(names.includes(n)){
@@ -1581,7 +1670,7 @@ b=bag(t,ui.bag);
 if(b.pouches.some(function(x){
 return key(x.name)===key(n);
 })){
-alert("Samanniminen pussi on jo laukussa.");
+alert("Pussi on jo laukussa");
 break;
 }
 
@@ -1607,7 +1696,7 @@ pouchId:v
 renderModal();
 break;
 
-case "toggleTargetItem":
+case "toggleTarget":
 i=item(t,v);
 
 var m=ui.modal;
@@ -1615,7 +1704,12 @@ var target=bag(t,m.bagId);
 
 if(!i||!target)break;
 
-if(isInTarget(i,m)){
+var selected=
+i.mode==="pack"&&
+i.bag===m.bagId&&
+(i.pouch||null)===(m.pouchId||null);
+
+if(selected){
 if(m.pouchId){
 i.pouch=null;
 }else{
@@ -1623,44 +1717,46 @@ moveBag(i,null);
 }
 }else{
 if(i.bag&&i.bag!==m.bagId){
-var oldBag=bag(t,i.bag);
+var old=bag(t,i.bag);
 
-var question=
+if(!confirm(
 "Siirretäänkö "+i.name+
 " ("+owner(t,i.owner).name+") laukusta "+
-(oldBag?oldBag.name:"toinen laukku")+
-" laukkuun "+target.name+"?";
-
-if(!confirm(question))break;
+(old?old.name:"toinen laukku")+
+" laukkuun "+target.name+"?"
+))break;
 }
 
+i.mode="pack";
 moveBag(i,m.bagId);
 i.pouch=m.pouchId||null;
 }
 
-validatePouchReferences(t);
+validate(t);
 save();
 
-var selected=isInTarget(i,m);
+selected=
+i.mode==="pack"&&
+i.bag===m.bagId&&
+(i.pouch||null)===(m.pouchId||null);
 
 z.classList.toggle("selected",selected);
-
-var targetCheck=z.querySelector(".check");
-if(targetCheck){
-targetCheck.textContent=selected?"✓":"";
-}
+z.querySelector(".check").textContent=
+selected?"✓":"";
 
 var locationNode=z.querySelector(".small");
 if(locationNode){
-locationNode.textContent=location(t,i);
+locationNode.innerHTML=locationBadge(t,i);
 }
 break;
 
 case "renamePouch":
 b=bag(t,ui.bag);
-q=b.pouches.find(function(x){return x.id===v;});
+q=b.pouches.find(function(x){
+return x.id===v;
+});
 
-n=prompt("Pakkauspussin nimi",q.name);
+n=prompt("Pussin nimi",q.name);
 
 if(n&&n.trim()){
 q.name=n.trim();
@@ -1669,7 +1765,7 @@ update();
 break;
 
 case "deletePouch":
-if(!confirm("Poistetaanko pakkauspussi?"))return;
+if(!confirm("Poistetaanko pussi?"))return;
 
 b=bag(t,ui.bag);
 
@@ -1698,10 +1794,10 @@ break;
 case "addCat":
 n=E("catName").value.trim();
 
-if(n&&!library(ui.stock).categories.some(function(c){
+if(n&&!lib(ui.stock).categories.some(function(c){
 return key(c)===key(n);
 })){
-library(ui.stock).categories.push(n);
+lib(ui.stock).categories.push(n);
 update();
 }
 break;
@@ -1709,7 +1805,7 @@ break;
 case "renameCat":
 if(CATS.includes(ui.cat))break;
 
-k=library(ui.stock);
+k=lib(ui.stock);
 n=prompt("Kategorian uusi nimi",ui.cat);
 
 if(!n||!n.trim())break;
@@ -1719,7 +1815,7 @@ n=n.trim();
 if(k.categories.some(function(c){
 return key(c)===key(n)&&c!==ui.cat;
 })){
-alert("Kategoria on jo olemassa.");
+alert("Kategoria on jo olemassa");
 break;
 }
 
@@ -1737,10 +1833,9 @@ break;
 
 case "deleteCat":
 if(CATS.includes(ui.cat)||ui.cat==="Kaikki")break;
-
 if(!confirm("Poistetaanko kategoria?"))return;
 
-k=library(ui.stock);
+k=lib(ui.stock);
 
 k.items.forEach(function(x){
 if(x.category===ui.cat)x.category="Tavarat";
@@ -1758,10 +1853,8 @@ case "addStock":
 n=E("stockName").value.trim();
 
 if(n){
-var added=addStock(ui.stock,n,E("stockCat").value);
-
-if(!added){
-alert("Tavara on jo varastossa.");
+if(!addStock(ui.stock,n,E("stockCat").value)){
+alert("Tavara on jo varastossa");
 }else{
 update();
 }
@@ -1774,32 +1867,23 @@ renderModal();
 break;
 
 case "saveStock":
-k=library(ui.stock);
-
+k=lib(ui.stock);
 i=k.items.find(function(x){
 return x.id===ui.modal.id;
 });
 
-if(!i)break;
-
 n=E("mName").value.trim();
 
-if(!n){
-alert("Anna tavaralle nimi.");
-break;
+if(!i||!n)return;
+
+if(k.items.some(function(x){
+return x.id!==i.id&&key(x.name)===key(n);
+})){
+alert("Tavara on jo varastossa");
+return;
 }
 
-var duplicate=k.items.some(function(x){
-return x.id!==i.id&&
-normalizeItemName(x.name)===normalizeItemName(n);
-});
-
-if(duplicate){
-alert("Tämä tavara on jo varastossa.");
-break;
-}
-
-i.name=n.trim().replace(/\s+/g," ");
+i.name=n.replace(/\s+/g," ");
 i.category=E("mCat").value;
 
 ui.modal=null;
@@ -1809,8 +1893,7 @@ break;
 case "deleteStock":
 if(!confirm("Poistetaanko varastosta?"))return;
 
-k=library(ui.stock);
-
+k=lib(ui.stock);
 k.items=k.items.filter(function(x){
 return x.id!==ui.modal.id;
 });
@@ -1830,11 +1913,8 @@ q.done=!q.done;
 save();
 
 z.classList.toggle("done",q.done);
-
-var remCheck=z.querySelector(".check");
-if(remCheck){
-remCheck.textContent=q.done?"✓":"";
-}
+z.querySelector(".check").textContent=
+q.done?"✓":"";
 break;
 
 case "deleteRem":
@@ -1864,8 +1944,8 @@ case "newTrip":
 n=E("tripName").value.trim();
 
 if(!n){
-alert("Anna matkalle nimi.");
-break;
+alert("Anna matkalle nimi");
+return;
 }
 
 var src=db.trips.find(function(x){
@@ -1876,7 +1956,6 @@ var nt=src?clone(src,n):defaultTrip(n);
 
 db.trips.push(nt);
 db.currentId=nt.id;
-
 ui.tab="list";
 ui.bag=null;
 
@@ -1903,7 +1982,6 @@ var cp=clone(src2,n.trim());
 
 db.trips.push(cp);
 db.currentId=cp.id;
-
 ui.tab="list";
 ui.bag=null;
 
@@ -1932,12 +2010,12 @@ case "copyBackup":
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(JSON.stringify(db,null,2))
 .then(function(){
-alert("Kopioitu.");
+alert("Kopioitu");
 },function(){
-alert("Kopiointi epäonnistui.");
+alert("Kopiointi epäonnistui");
 });
 }else{
-alert("Käytä tiedostovarmuuskopiota.");
+alert("Käytä tiedostovarmuuskopiota");
 }
 break;
 
@@ -1958,8 +2036,7 @@ if(ui.modal&&ui.modal.type==="item"&&
 fillPouches(trip(),null);
 }
 
-if(e.target.id==="importFile"&&
-e.target.files&&e.target.files[0]){
+if(e.target.id==="importFile"&&e.target.files&&e.target.files[0]){
 var r=new FileReader();
 
 r.onload=function(){
